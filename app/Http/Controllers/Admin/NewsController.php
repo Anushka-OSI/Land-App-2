@@ -16,7 +16,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
-/** Admin → News & Notices (each item in English / Sinhala / Tamil, with optional documents) */
+/** Admin → News & Announcements (each item in English / Sinhala / Tamil, with optional documents) */
 class NewsController extends Controller
 {
     use ValidatesTranslations;
@@ -27,6 +27,7 @@ class NewsController extends Controller
             ->withCount('documents')
             ->when($request->filled('q'), fn ($q) => $q->searchTitle($request->q))
             ->when(in_array($request->language, Languages::codes(), true), fn ($q) => $q->inLanguage($request->language))
+            ->when(array_key_exists((string) $request->category, News::CATEGORIES), fn ($q) => $q->where('category', $request->category))
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->paginate(15)
@@ -38,6 +39,7 @@ class NewsController extends Controller
     public function create()
     {
         return view('admin.news.form', ['item' => new News([
+            'category' => request('category') === News::ANNOUNCEMENT ? News::ANNOUNCEMENT : News::NEWS,
             'published_at' => now(),
             'is_published' => true,
         ])]);
@@ -95,6 +97,7 @@ class NewsController extends Controller
 
         $validated = $request->validate(
             $this->translationRules() + [
+                'category' => ['required', Rule::in(array_keys(News::CATEGORIES))],
                 'published_at' => 'required|date',
 
                 // New documents, with a name and language for each (same order as the files)
@@ -124,10 +127,11 @@ class NewsController extends Controller
                 'documents.*.uploaded' => 'A document failed to upload. Each document must be 10 MB or smaller.',
                 'documents.*.extensions' => 'Documents must be PDF, Word, Excel, PowerPoint, OpenDocument, text, JPG or PNG files.',
             ],
-            $this->translationAttributes() + ['published_at' => 'date', 'documents.*' => 'document']
+            $this->translationAttributes() + ['category' => 'type', 'published_at' => 'date', 'documents.*' => 'document']
         );
 
         $data = $this->translatedData($validated) + [
+            'category' => $validated['category'],
             'published_at' => $validated['published_at'],
             'is_published' => $request->boolean('is_published'),
         ];

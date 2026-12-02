@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 
-@section('title', $item->exists ? 'Edit News / Notice' : 'Add News / Notice')
+@section('title', ($item->exists ? 'Edit ' : 'Add ') . (\App\Models\News::CATEGORIES[$item->category] ?? 'News'))
 
 @section('content')
 
-    <a href="{{ route('admin.news.index') }}" class="back-link">&larr; Back to News &amp; Notices</a>
+    <a href="{{ route('admin.news.index') }}" class="back-link">&larr; Back to News &amp; Announcements</a>
 
     @if(request()->boolean('upload_too_large'))
         <div class="alert alert-error" role="alert">
@@ -20,6 +20,26 @@
         @if($item->exists)
             @method('PUT')
         @endif
+
+        {{-- News or Announcement. Announcements are important notices (e.g. Section 13 public inquiries):
+             they get their own tab on the Media Centre page and the latest 5 appear on the homepage. --}}
+        <fieldset class="form-group">
+            <legend class="form-legend">Type</legend>
+            <div class="form-checks">
+                @foreach(\App\Models\News::CATEGORIES as $value => $label)
+                    <label class="form-check">
+                        <input type="radio" name="category" value="{{ $value }}" @checked(old('category', $item->category) === $value)>
+                        <span>
+                            <strong>{{ $label }}</strong> –
+                            {{ $value === 'announcement'
+                                ? 'an important notice (e.g. Section 13 public inquiries). The latest 5 are shown at the top of the homepage.'
+                                : 'a regular news item.' }}
+                        </span>
+                    </label>
+                @endforeach
+            </div>
+            @error('category') <small class="form-error">{{ $message }}</small> @enderror
+        </fieldset>
 
         <div class="form-group form-narrow">
             <label for="published_at">Date</label>

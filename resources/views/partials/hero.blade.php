@@ -25,7 +25,7 @@
             </p>
 
             {{-- NIC Search -> opens the Find Land page with ?nic=... --}}
-            <form class="hero-search" action="{{ route('find') }}" method="GET" role="search"
+           {{--}} <form class="hero-search" action="{{ route('find') }}" method="GET" role="search"
                 aria-label="{{ __('Search land records by NIC') }}" novalidate>
                 <label for="hero-nic" class="sr-only">{{ __('NIC Number') }}</label>
                 <svg class="hero-search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -41,7 +41,7 @@
             <small class="hero-search-error" id="hero-nic-error" role="alert"></small>
 
             {{-- CTAs --}}
-            <div class="hero-actions">
+            {{-- <div class="hero-actions">
                 <a href="#services" class="btn btn-primary" id="hero-cta-services">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                         style="width:18px;height:18px;">
@@ -49,6 +49,14 @@
                             d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     {{ __('Our Services') }}
+                </a> --}}
+                <a href="{{ route('find') }}" class="btn btn-outline" id="hero-cta-find-land">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        style="width:18px;height:18px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    {{ __('Status Tracking') }}
                 </a>
             </div>
 

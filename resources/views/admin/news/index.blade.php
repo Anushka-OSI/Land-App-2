@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'News & Notices')
+@section('title', 'News & Announcements')
 
 @section('content')
 
@@ -8,9 +8,18 @@
         <form method="GET" class="filters">
             <input type="search" name="q" value="{{ request('q') }}" placeholder="Search titles" class="form-input">
             @include('admin.partials.language-filter')
+            <select name="category" class="form-input" onchange="this.form.submit()" aria-label="Type">
+                <option value="">All types</option>
+                @foreach(\App\Models\News::CATEGORIES as $value => $label)
+                    <option value="{{ $value }}" @selected(request('category') === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
             <button type="submit" class="btn btn-light">Filter</button>
         </form>
-        <a href="{{ route('admin.news.create') }}" class="btn btn-primary">+ Add News / Notice</a>
+        <div class="filters">
+            <a href="{{ route('admin.news.create') }}" class="btn btn-primary">+ Add News</a>
+            <a href="{{ route('admin.news.create', ['category' => 'announcement']) }}" class="btn btn-primary">+ Add Announcement</a>
+        </div>
     </div>
 
     <div class="panel table-panel">
@@ -18,6 +27,7 @@
             <thead>
                 <tr>
                     <th>Title</th>
+                    <th>Type</th>
                     <th>Languages</th>
                     <th>Date</th>
                     <th>Status</th>
@@ -33,6 +43,9 @@
                             @if($item->documents_count)
                                 <div class="cell-sub">📎 {{ $item->documents_count }} {{ \Illuminate\Support\Str::plural('document', $item->documents_count) }}</div>
                             @endif
+                        </td>
+                        <td class="nowrap">
+                            <span class="badge {{ $item->isAnnouncement() ? 'badge-new' : 'badge-type' }}">{{ \App\Models\News::CATEGORIES[$item->category] ?? $item->category }}</span>
                         </td>
                         <td class="nowrap">@include('admin.partials.language-badges', ['item' => $item])</td>
                         <td class="nowrap">{{ $item->published_at->format('M j, Y') }}</td>
@@ -54,7 +67,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="empty">No news or notices found.</td>
+                        <td colspan="6" class="empty">No news or announcements found.</td>
                     </tr>
                 @endforelse
             </tbody>

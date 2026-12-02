@@ -1,6 +1,7 @@
 /* ============================================================
    Office maps (Leaflet + OpenStreetMap)
-   - [data-office-map]    homepage: every office as a red dot; clicking a dot opens its contact details
+   - [data-office-map]    homepage: every office as a red dot; clicking a dot opens Google Maps directions,
+                            hovering shows a contact pop-up that links to Contact Us
    - [data-location-map]  Contact Us pages: one office (created when scrolled into view)
    ============================================================ */
 
@@ -38,6 +39,28 @@
         map.fitBounds(SRI_LANKA);
 
         const goLabel = el.dataset.goLabel || '';
+        const directionsLabel = el.dataset.directionsLabel || '';
+        // Phones / tablets have no hover: the first tap shows the pop-up (it has its own Directions button)
+        const noHover = window.matchMedia('(hover: none)').matches;
+        const openDirections = (office) => window.open(office.directions, '_blank', 'noopener');
+
+        // Pop-up: the contact details are one link to Contact Us; "Get directions" is a separate button
+        const popupHtml = (office) => {
+            const line = (icon, text) => (text ? `<span class="office-popup-line"><span aria-hidden="true">${icon}</span>${escapeHtml(text)}</span>` : '');
+            return `<a class="office-popup-card" href="${escapeHtml(office.url)}">`
+                + `<strong class="office-popup-name">${escapeHtml(office.name)}</strong>`
+                + line('📍', office.address)
+                + line('📞', office.phone)
+                + line('✉️', office.email)
+                + `<span class="office-popup-go">${escapeHtml(goLabel)} →</span>`
+                + `</a>`
+                + `<a class="office-popup-dir" href="${escapeHtml(office.directions)}" target="_blank" rel="noopener">${escapeHtml(directionsLabel)}</a>`;
+        };
+
+        // Hover pop-ups stay open while the pointer moves from the dot onto the pop-up
+        let closeTimer = null;
+        const keepOpen = () => { clearTimeout(closeTimer); };
+        const closeSoon = (dot) => { keepOpen(); closeTimer = setTimeout(() => dot.closePopup(), 250); };
 
         // Head Office drawn last so it sits on top
         const sorted = [...offices].sort((a, b) => (a.type === 'head') - (b.type === 'head'));
@@ -53,27 +76,46 @@
                 bubblingMouseEvents: false,
             }).addTo(map);
 
-            dot.bindTooltip(
-                `<strong>${escapeHtml(office.name)}</strong>`
-                + (office.address ? `<br><span>${escapeHtml(office.address)}</span>` : '')
-                + `<br><em>${escapeHtml(goLabel)} →</em>`,
-                { direction: 'top', offset: [0, -8], className: 'office-tooltip' }
-            );
-            dot.on('click', () => { window.location.href = office.url; });
-            dot.on('mouseover', () => pulse.setStyle({ fillOpacity: .32 }));
-            dot.on('mouseout', () => pulse.setStyle({ fillOpacity: .18 }));
+            dot.bindPopup(popupHtml(office), {
+                className: 'office-popup', offset: [0, -6], closeButton: noHover, autoPan: noHover, maxWidth: 280,
+            });
+            // Leaflet opens the pop-up on click by default – only phones keep that
+            dot.off('click', dot._openPopup, dot);
 
-            // Keyboard: the dot's SVG path can be focused and opened with Enter
+            dot.on('click', () => {
+                if (noHover && !dot.isPopupOpen()) { dot.openPopup(); return; }
+                openDirections(office);
+            });
+            dot.on('mouseover', () => {
+                pulse.setStyle({ fillOpacity: .32 });
+                if (noHover) return;
+                keepOpen();
+                map.closePopup();
+                dot.openPopup();
+            });
+            dot.on('mouseout', () => {
+                pulse.setStyle({ fillOpacity: .18 });
+                if (!noHover) closeSoon(dot);
+            });
+            dot.on('popupopen', (e) => {
+                const box = e.popup.getElement();
+                if (!box || box.dataset.hover) return;
+                box.dataset.hover = '1';
+                box.addEventListener('mouseenter', keepOpen);
+                box.addEventListener('mouseleave', () => closeSoon(dot));
+            });
+
+            // Keyboard: focus a dot to see its pop-up, Enter opens the directions
             const path = dot.getElement();
             if (path) {
                 path.setAttribute('tabindex', '0');
                 path.setAttribute('role', 'link');
-                path.setAttribute('aria-label', office.name);
+                path.setAttribute('aria-label', `${office.name} – ${directionsLabel}`);
                 path.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = office.url; }
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDirections(office); }
                 });
-                path.addEventListener('focus', () => dot.openTooltip());
-                path.addEventListener('blur', () => dot.closeTooltip());
+                path.addEventListener('focus', () => { keepOpen(); dot.openPopup(); });
+                path.addEventListener('blur', () => closeSoon(dot));
             }
         });
 

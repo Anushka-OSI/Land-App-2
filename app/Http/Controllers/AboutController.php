@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CoreValue;
 use Illuminate\Http\Request;
 
 class AboutController extends Controller
@@ -14,7 +15,10 @@ class AboutController extends Controller
 
     public function overview()
     {
-        return view('about.overview');
+        // Vision & mission: App\Support\VisionMission. Values: Admin → Vision, Mission & Values.
+        $values = CoreValue::published()->get();
+
+        return view('about.overview', compact('values'));
     }
 
     public function organizationChart()

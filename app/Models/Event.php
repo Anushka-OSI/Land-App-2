@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 /** An Event in English / Sinhala / Tamil with up to 10 photos (Admin → Events). */
 class Event extends Model
 {
-    use HasTranslations;
+    use HasFactory, HasTranslations;
 
     public const MAX_IMAGES = 10;
     public const MAX_IMAGE_KB = 10240; // 10 MB

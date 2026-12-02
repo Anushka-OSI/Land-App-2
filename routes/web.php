@@ -9,6 +9,8 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\RtiController;
 use App\Http\Controllers\Admin;
 
 /*
@@ -26,6 +28,14 @@ Route::post('/contact/inquiry', [ContactController::class, 'submitInquiry'])
     ->name('contact.inquiry.submit');
 Route::get('/contact/head-office', [ContactController::class, 'headOffice'])->name('contact.head-office');
 Route::get('/contact/regional-office', [ContactController::class, 'regionalOffice'])->name('contact.regional-office');
+
+// Downloads – categories and documents from Admin → Downloads
+Route::get('/downloads', [DownloadController::class, 'index'])->name('downloads');
+Route::get('/downloads/category/{category}', [DownloadController::class, 'category'])->whereNumber('category')->name('downloads.category');
+Route::get('/downloads/{download}', [DownloadController::class, 'file'])->whereNumber('download')->name('downloads.file');
+
+// Right to Information (TODO: page content to be supplied)
+Route::get('/right-to-information', [RtiController::class, 'index'])->name('rti');
 
 // FAQ
 Route::get('/faq', [FaqController::class, 'index'])->name('faq');
@@ -101,6 +111,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/head-office-details', [Admin\HeadOfficeDetailsController::class, 'update'])->name('head-office-details.update');
         Route::resource('head-office', Admin\HeadOfficeDivisionController::class)->except('show');
         Route::resource('regional-offices', Admin\RegionalOfficeController::class)->except('show');
+        Route::resource('rti-officers', Admin\RtiOfficerController::class)->except('show');
+        Route::resource('ministers', Admin\MinisterController::class)->except('show');
+        Route::get('/values/vision-mission', [Admin\VisionMissionController::class, 'edit'])->name('values.vision-mission.edit');
+        Route::put('/values/vision-mission', [Admin\VisionMissionController::class, 'update'])->name('values.vision-mission.update');
+        Route::resource('values', Admin\CoreValueController::class)->except('show');
+        Route::resource('download-categories', Admin\DownloadCategoryController::class)->except('show')
+            ->names('downloads.categories')->parameters(['download-categories' => 'category']);
+        Route::resource('downloads', Admin\DownloadController::class)->except('show');
+        Route::resource('related-links', Admin\RelatedLinkController::class)->except('show');
+        Route::get('/social-media', [Admin\SocialLinksController::class, 'edit'])->name('social-links.edit');
+        Route::put('/social-media', [Admin\SocialLinksController::class, 'update'])->name('social-links.update');
 
         Route::get('/messages', [Admin\MessageController::class, 'index'])->name('messages.index');
         Route::get('/messages/{message}', [Admin\MessageController::class, 'show'])->name('messages.show');

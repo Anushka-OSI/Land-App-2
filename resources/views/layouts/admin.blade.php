@@ -19,6 +19,10 @@
 
     @php
         $newMessages = \App\Models\Message::where('status', 'new')->count();
+        // Which RTI officers table is open (Head Office / Regional) – from the list, the add form or the officer being edited
+        $rtiLevel = request()->routeIs('admin.rti-officers.*')
+            ? (request()->route('rti_officer')?->office_level ?? (request('level') === 'regional' ? 'regional' : 'head_office'))
+            : null;
         $nav = [
             // Daily: check first
             ['route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'label' => 'Dashboard',
@@ -26,17 +30,45 @@
             ['route' => 'admin.messages.index', 'active' => 'admin.messages.*', 'label' => 'Messages', 'badge' => $newMessages,
                 'icon' => 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
             // Website content, most often updated first
-            ['route' => 'admin.news.index', 'active' => 'admin.news.*', 'label' => 'News & Notices',
+            ['route' => 'admin.news.index', 'active' => 'admin.news.*', 'label' => 'News & Announcements',
                 'icon' => 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z'],
             ['route' => 'admin.events.index', 'active' => 'admin.events.*', 'label' => 'Events',
                 'icon' => 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'],
             ['route' => 'admin.calendar.index', 'active' => 'admin.calendar.*', 'label' => 'Event Calendar',
                 'icon' => 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2zM9 15h.01M12 15h.01M15 15h.01'],
-            // Contact details (rarely changed)
-            ['route' => 'admin.head-office.index', 'active' => 'admin.head-office*', 'label' => 'Head Office',
-                'icon' => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'],
-            ['route' => 'admin.regional-offices.index', 'active' => 'admin.regional-offices.*', 'label' => 'Regional Offices',
-                'icon' => 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z'],
+            // Downloads → documents and their categories, both straight from the sidebar
+            ['label' => 'Downloads', 'active' => ['admin.downloads.*'],
+                'icon' => 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4',
+                'children' => [
+                    ['route' => 'admin.downloads.index', 'active' => ['admin.downloads.index', 'admin.downloads.create', 'admin.downloads.edit'], 'label' => 'Add Documents'],
+                    ['route' => 'admin.downloads.categories.index', 'active' => 'admin.downloads.categories.*', 'label' => 'Add Categories'],
+                ]],
+            // Homepage people (rarely changed)
+            ['route' => 'admin.ministers.index', 'active' => 'admin.ministers.*', 'label' => 'Ministers',
+                'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'],
+            // About Us → Overview
+            ['route' => 'admin.values.index', 'active' => 'admin.values.*', 'label' => 'Vision, Mission & Values',
+                'icon' => 'M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'],
+            // Contact details (rarely changed): Offices → Head Office, Regional Offices
+            ['label' => 'Offices', 'active' => ['admin.head-office*', 'admin.regional-offices.*'],
+                'icon' => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+                'children' => [
+                    ['route' => 'admin.head-office.index', 'active' => 'admin.head-office*', 'label' => 'Add Head Office'],
+                    ['route' => 'admin.regional-offices.index', 'active' => 'admin.regional-offices.*', 'label' => 'Add Regional Offices'],
+                ]],
+            // Right to Information page
+            // Right to Information page → its two tables, each managed on its own
+            ['label' => 'RTI Officers', 'active' => ['admin.rti-officers.*'],
+                'icon' => 'M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2',
+                'children' => [
+                    ['route' => 'admin.rti-officers.index', 'params' => ['level' => 'head_office'], 'current' => $rtiLevel === 'head_office', 'label' => 'Head Office Officers'],
+                    ['route' => 'admin.rti-officers.index', 'params' => ['level' => 'regional'], 'current' => $rtiLevel === 'regional', 'label' => 'Regional Office Officers'],
+                ]],
+            // Footer
+            ['route' => 'admin.related-links.index', 'active' => 'admin.related-links.*', 'label' => 'Related Organizations',
+                'icon' => 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1'],
+            ['route' => 'admin.social-links.edit', 'active' => 'admin.social-links.*', 'label' => 'Social Media',
+                'icon' => 'M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z'],
             // FAQs last
             ['route' => 'admin.faqs.index', 'active' => 'admin.faqs.*', 'label' => 'FAQs',
                 'icon' => 'M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
@@ -55,6 +87,33 @@
 
         <nav class="admin-nav" aria-label="Admin navigation">
             @foreach($nav as $item)
+                @if(!empty($item['children']))
+                    {{-- Group with sub-items (opens by itself on one of its pages) --}}
+                    @php $groupActive = request()->routeIs(...$item['active']); @endphp
+                    <details class="admin-nav-group" @if($groupActive) open @endif>
+                        <summary class="admin-nav-link {{ $groupActive ? 'is-current' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}" />
+                            </svg>
+                            <span>{{ $item['label'] }}</span>
+                            <svg class="admin-nav-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </summary>
+                        <div class="admin-nav-sub">
+                            @foreach($item['children'] as $child)
+                                @php $childActive = $child['current'] ?? request()->routeIs($child['active']); @endphp
+                                <a href="{{ route($child['route'], $child['params'] ?? []) }}" class="admin-nav-link admin-nav-sublink {{ $childActive ? 'active' : '' }}"
+                                    @if($childActive) aria-current="page" @endif>
+                                    <span>{{ $child['label'] }}</span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </details>
+                    @continue
+                @endif
                 <a href="{{ route($item['route']) }}"
                     class="admin-nav-link {{ request()->routeIs($item['active']) ? 'active' : '' }}">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -118,6 +177,9 @@
         <main class="admin-content">
             @if(session('success'))
                 <div class="alert alert-success" role="status">{{ session('success') }}</div>
+            @endif
+            @if(session('error'))
+                <div class="alert alert-error" role="alert">{{ session('error') }}</div>
             @endif
 
             @if($errors->has('sync'))

@@ -11,6 +11,8 @@
 
     @include('partials.page-banner', [
         'title' => __('Events'),
+        'parent' => __('Media Centre'),
+        'parentUrl' => route('news'),
         'subtitle' => __('Programs, trainings and events of the Department'),
         'showSubnav' => false
     ])
@@ -18,7 +20,7 @@
     <section class="article-section">
         <div class="container article-container">
             <div class="article-topbar">
-                <a href="{{ route('news') }}" class="article-back">&larr; {{ __('Back to News & Events') }}</a>
+                <a href="{{ route('news') }}" class="article-back">&larr; {{ __('Back to Media Centre') }}</a>
                 @if(count($item->availableLanguages()) > 1)
                     @include('partials.content-language-switch', [
                         'lang' => $shown,

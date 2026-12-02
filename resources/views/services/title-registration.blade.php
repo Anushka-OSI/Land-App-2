@@ -62,6 +62,21 @@
                 </div>
             </section>
 
+            {{-- How it works – the process at a glance (steps: config('site.process')); the full procedure follows --}}
+            @if($process = config('site.process', []))
+                <section class="card mb-5 p-6 sm:p-10" aria-labelledby="process-title">
+                    <x-section-heading id="process-title"
+                        eyebrow="Title Registration" title="How It Works"
+                        subtitle="From survey to certificate in five steps." />
+
+                    <ol class="flex flex-col md:flex-row md:gap-2">
+                        @foreach($process as $i => $step)
+                            <x-process-step :number="$i + 1" :step="$step" :last="$loop->last" />
+                        @endforeach
+                    </ol>
+                </section>
+            @endif
+
             {{-- 3. The Title Registration Process --}}
             <section class="service-details-section mb-5">
                 <div class="section-header-row mb-4">

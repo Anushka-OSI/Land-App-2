@@ -86,6 +86,14 @@
     opacity: 1; pointer-events: auto; transform: translate(0, -50%);
 }
 
+/* Phones: a smaller bubble (name only) so it covers less of the page */
+@media (max-width: 640px) {
+    .cal-teaser { max-width: 170px; padding: .45rem .7rem; right: calc(100% + 8px); border-left-width: 3px; }
+    .cal-teaser-label { font-size: .62rem; }
+    .cal-teaser-name { font-size: .875rem; }
+    .cal-teaser-date { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cal-fab, .cal-fab-dot { animation: none; }
     .cal-teaser { transition: opacity .2s ease; transform: translate(0, -50%); }

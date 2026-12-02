@@ -235,7 +235,9 @@
             setTimeout(() => {
                 wrap.classList.add('show-teaser');
                 try { sessionStorage.setItem('cal-teaser-seen', '1'); } catch { /* storage blocked */ }
-                setTimeout(() => wrap.classList.remove('show-teaser'), 6000);
+                // Shorter on phones, where the bubble covers more of the page
+                const showFor = window.matchMedia('(max-width: 640px)').matches ? 4000 : 6000;
+                setTimeout(() => wrap.classList.remove('show-teaser'), showFor);
             }, 1500);
         }
     }

@@ -15,7 +15,7 @@
         </a>
         <a href="{{ route('admin.news.index') }}" class="stat-card">
             <div class="stat-value">{{ $stats['news'] }}</div>
-            <div class="stat-label">News & Notices</div>
+            <div class="stat-label">News & Announcements</div>
             <div class="stat-sub">{{ $stats['news_published'] }} published</div>
         </a>
         <a href="{{ route('admin.events.index') }}" class="stat-card">
@@ -66,7 +66,7 @@
         {{-- Recent news & notices --}}
         <section class="panel">
             <div class="panel-header">
-                <h2>Latest News & Notices</h2>
+                <h2>Latest News & Announcements</h2>
                 <a href="{{ route('admin.news.index') }}" class="panel-link">Manage</a>
             </div>
             @forelse($recentNews as $item)

@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <a href="{{ route('admin.news.index') }}" class="back-link">&larr; Back to News &amp; Notices</a>
+    <a href="{{ route('admin.news.index') }}" class="back-link">&larr; Back to News &amp; Announcements</a>
 
     <article class="panel message-panel">
         <div class="message-head">

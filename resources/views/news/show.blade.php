@@ -1,21 +1,27 @@
 @extends('layouts.app')
 
-@php $shown = $item->displayLanguage($lang); @endphp
+@php
+    $shown = $item->displayLanguage($lang);
+    $isAnnouncement = $item->isAnnouncement();
+    $typeLabel = $isAnnouncement ? __('Announcements') : __('News');
+@endphp
 
-@section('title', __(':title | News & Notices | Department of Land Title Settlement', ['title' => $item->t('title', $lang)]))
+@section('title', $item->t('title', $lang) . ' | ' . $typeLabel . ' | ' . __('Department of Land Title Settlement'))
 
 @section('content')
 
     @include('partials.page-banner', [
-        'title' => __('News & Notices'),
-        'subtitle' => __('Official updates and notices from the Department'),
+        'title' => $typeLabel,
+        'subtitle' => $isAnnouncement ? __('Important notices from the Department') : __('Official updates from the Department'),
+        'parent' => __('Media Centre'),
+        'parentUrl' => route('news'),
         'showSubnav' => false
     ])
 
     <section class="article-section">
         <div class="container article-container">
             <div class="article-topbar">
-                <a href="{{ route('news') }}" class="article-back">&larr; {{ __('Back to News & Events') }}</a>
+                <a href="{{ route('news') }}" class="article-back">&larr; {{ __('Back to Media Centre') }}</a>
                 @if(count($item->availableLanguages()) > 1)
                     @include('partials.content-language-switch', [
                         'lang' => $shown,
@@ -27,7 +33,7 @@
 
             <article class="article" lang="{{ $shown }}">
                 <div class="article-meta" lang="{{ app()->getLocale() }}">
-                    <span class="badge badge-news">{{ __('News & Notices') }}</span>
+                    <span class="badge {{ $isAnnouncement ? 'badge-notice' : 'badge-news' }}">{{ $isAnnouncement ? __('Announcement') : __('News') }}</span>
                     <time datetime="{{ $item->published_at->format('Y-m-d') }}">{{ $item->published_at->translatedFormat('F j, Y') }}</time>
                 </div>
 
@@ -85,8 +91,8 @@
             </article>
 
             @if($related->isNotEmpty())
-                <aside class="article-related" aria-label="{{ __('More news and notices') }}">
-                    <h2>{{ __('More News & Notices') }}</h2>
+                <aside class="article-related" aria-labelledby="related-title">
+                    <h2 id="related-title">{{ $isAnnouncement ? __('More Announcements') : __('More News') }}</h2>
                     <ul>
                         @foreach($related as $other)
                             <li lang="{{ $other->displayLanguage($lang) }}">

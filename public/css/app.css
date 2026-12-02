@@ -8,15 +8,17 @@
 
 /* ── CSS Custom Properties ───────────────────────────────── */
 :root {
-    --green-900: #0d2b1a;
-    --green-800: #1a4731;
-    --green-700: #1f5c3e;
-    --green-600: #2d7a4f;
-    --green-500: #3a9466;
-    --green-400: #4db87f;
-    --green-300: #72cc9a;
-    --green-100: #d4f0e0;
-    --green-50:  #f0faf5;
+    /* Olive green palette */
+    --green-900: #26351f;
+    --green-800: #3f4f2b;
+    --green-700: #596b35;
+    --green-600: #718442;
+    --green-500: #87984f;
+    --green-400: #a6b567;
+    --green-300: #c3cd8e;
+    --green-200: #d1d9b6;
+    --green-100: #e7ebd5;
+    --green-50:  #f4f6eb;
 
     --gold-600:  #a07d1c;
     --gold-500:  #c9a227;
@@ -216,20 +218,18 @@ ul { list-style: none; }
     padding: .85rem 1.5rem;
 }
 
-.nav-logo {
+.main-logo-link {
     display: flex;
     align-items: center;
-    gap: .9rem;
     flex-shrink: 0;
 }
-.nav-logo img {
-    width: 52px;
-    height: 52px;
+.main-logo {
+    width: 250px;
+    height: 78px;
     object-fit: contain;
+    display: block;
 }
-.nav-logo-text { line-height: 1.2; }
-.nav-logo-text .dept { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--green-800); }
-.nav-logo-text .sub  { font-family: var(--font-accent);  font-size: .72rem; color: var(--gray-600); font-weight: 500; }
+
 
 .nav-menu {
     display: flex;
@@ -487,7 +487,7 @@ ul { list-style: none; }
 .hero-title {
     font-family: var(--font-heading);
     font-size: clamp(2.2rem, 5vw, 3.8rem);
-    font-weight: 800;
+    font-weight: 700;
     color: var(--white);
     line-height: 1.15;
     margin-bottom: 1.25rem;
@@ -509,7 +509,7 @@ ul { list-style: none; }
     animation: fadeInUp .9s .2s ease both;
 }
 
-/* Hero NIC search */
+/* Hero NIC search
 .hero-search {
     position: relative;
     display: flex;
@@ -582,13 +582,14 @@ ul { list-style: none; }
     .hero-search-icon { left: .9rem; }
     .hero-search-btn { padding: .75rem 1.1rem; }
 }
-
+*/
 .hero-actions {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
     animation: fadeInUp .9s .3s ease both;
 }
+
 
 .hero-scroll {
     position: absolute;
@@ -942,7 +943,7 @@ ul { list-style: none; }
 .news-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-lg);
-    border-color: var(--green-200, #c6e6d4);
+    border-color: var(--green-200);
 }
 
 .news-card-top {
@@ -1239,7 +1240,7 @@ ul { list-style: none; }
 .quick-link-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-md);
-    border-color: var(--green-200, #c6e6d4);
+    border-color: var(--green-200);
 }
 .quick-link-card:hover::before { transform: scaleX(1); }
 
@@ -1684,7 +1685,12 @@ ul { list-style: none; }
 }
 .about-feature-card.mission-card {
     border-top: 5px solid var(--green-600);
-    background: linear-gradient(180deg, #f8fcf9 0%, #ffffff 100%);
+    background: linear-gradient(180deg, var(--green-50) 0%, #ffffff 100%);
+}
+/* Our Values – same card, olive accent */
+.about-feature-card.values-card {
+    border-top: 5px solid #556B2F;
+    background: linear-gradient(180deg, #F1F4E6 0%, #ffffff 60%);
 }
 
 .feature-card-header {
@@ -1709,6 +1715,10 @@ ul { list-style: none; }
     background: var(--green-100);
     color: var(--green-700);
 }
+.feature-icon-badge.olive {
+    background: #E3EAC9;
+    color: #3F5122;
+}
 .feature-icon-badge svg { width: 24px; height: 24px; }
 
 .feature-pill {
@@ -1722,7 +1732,8 @@ ul { list-style: none; }
     border-radius: 999px;
 }
 .feature-pill.gold { background: #fef3c7; color: #92400e; }
-.feature-pill.green { background: #dcfce7; color: #15803d; }
+.feature-pill.green { background: var(--green-100); color: var(--green-700); }
+.feature-pill.olive { background: #E3EAC9; color: #3F5122; margin: 0; }
 
 .feature-quote {
     font-family: var(--font-heading);
@@ -2265,7 +2276,7 @@ ul { list-style: none; }
     transform: scale(1.08) rotate(3deg);
 }
 .hub-card-icon.gold { background: #fef3c7; color: #b45309; }
-.hub-card-icon.green { background: #dcfce7; color: #15803d; }
+.hub-card-icon.green { background: var(--green-100); color: var(--green-700); }
 .hub-card-icon.teal { background: #ccfbf1; color: #0f766e; }
 .hub-card-icon svg { width: 28px; height: 28px; }
 
@@ -2438,15 +2449,6 @@ ul { list-style: none; }
 /* ──────────────────────────────────────────────────────────
    LOGO ENHANCEMENT
    ────────────────────────────────────────────────────────── */
-.nav-logo-img {
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-    border-radius: 50%;
-    background: #ffffff;
-    padding: 2px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.08);
-}
 .footer-logo-img {
     width: 50px;
     height: 50px;
@@ -2542,8 +2544,7 @@ ul { list-style: none; }
 
 @media (max-width: 480px) {
     .navbar .container { padding: .65rem 1rem; }
-    .nav-logo-text .dept { font-size: .88rem; }
-    .nav-logo-text .sub { font-size: .65rem; }
+    .main-logo { width: 205px; height: 64px; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
     .stats-grid .stat-item { padding: 1.5rem 1rem; }
     .stat-value { font-size: 1.8rem; }
@@ -3314,6 +3315,24 @@ a.office-count:hover { border-color: #d62828; transform: translateY(-2px); box-s
 }
 .leaflet-tooltip.office-tooltip span { color: var(--gray-600); }
 .leaflet-tooltip.office-tooltip em { color: #c81e1e; font-style: normal; font-weight: 700; font-size: .78rem; }
+
+/* Homepage map pop-up: contact details (one link to Contact Us) + a Directions button */
+.leaflet-popup.office-popup .leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: var(--shadow-md); padding: 0; }
+.leaflet-popup.office-popup .leaflet-popup-content { margin: 0; width: 260px !important; font-family: var(--font-body); }
+.office-popup-card {
+    display: flex; flex-direction: column; gap: .3rem; padding: .8rem .95rem .7rem; color: var(--gray-800) !important;
+    font-size: .82rem; line-height: 1.4; text-decoration: none; border-radius: 12px 12px 0 0; transition: background .15s ease;
+}
+.office-popup-card:hover, .office-popup-card:focus-visible { background: #fdf3f3; }
+.office-popup-name { font-size: .92rem; color: var(--gray-900); line-height: 1.35; }
+.office-popup-line { display: flex; gap: .45rem; color: var(--gray-600); overflow-wrap: anywhere; }
+.office-popup-go { margin-top: .15rem; color: #c81e1e; font-weight: 700; font-size: .78rem; }
+.office-popup-dir {
+    display: block; padding: .55rem .95rem; border-top: 1px solid var(--gray-200); border-radius: 0 0 12px 12px;
+    color: var(--green-800) !important; font-size: .8rem; font-weight: 700; text-decoration: none; text-align: center;
+}
+.office-popup-dir:hover, .office-popup-dir:focus-visible { background: var(--gray-100, #f3f4f6); }
+.office-popup-dir::before { content: '➜ '; }
 
 /* Single office map on the Contact Us pages */
 .office-location { margin-top: 1rem; }

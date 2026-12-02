@@ -1,4 +1,4 @@
-{{-- One News & Notices / Event card. $lang = reading language (optional). $card = ['kind','title','excerpt','date','language','url','image','images_count','documents_count'?] --}}
+{{-- One News / Announcement / Event card (kind: news | notice | event). $lang = reading language (optional). $card = ['kind','title','excerpt','date','language','url','image','images_count','documents_count'?] --}}
 <article class="news-card {{ $card['kind'] }} reveal" lang="{{ $card['language'] }}">
     @if($card['kind'] === 'event' && $card['image'])
         <a href="{{ $card['url'] }}" class="news-card-image" tabindex="-1" aria-hidden="true">
@@ -13,7 +13,7 @@
     <div class="news-card-body">
         <div class="news-card-meta" lang="{{ app()->getLocale() }}">
             <span class="badge badge-{{ $card['kind'] }}">
-                {{ $card['kind'] === 'event' ? __('Event') : __('News & Notices') }}
+                {{ ['event' => __('Event'), 'notice' => __('Announcement')][$card['kind']] ?? __('News') }}
             </span>
             @if(isset($lang) && $card['language'] !== $lang)
                 {{-- Not written in the chosen language – say which one is shown instead --}}

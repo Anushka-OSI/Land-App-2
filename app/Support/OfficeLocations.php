@@ -45,7 +45,7 @@ class OfficeLocations
     /**
      * Every published office that has a location, in the visitor's language.
      *
-     * @return list<array{type:string, name:string, address:?string, phone:?string, email:?string, lat:float, lng:float, url:string}>
+     * @return list<array{type:string, name:string, address:?string, phone:?string, email:?string, lat:float, lng:float, url:string, directions:string}>
      */
     public static function all(): array
     {
@@ -62,6 +62,7 @@ class OfficeLocations
                 'lat' => $head[0],
                 'lng' => $head[1],
                 'url' => route('contact.head-office') . '#head-office',
+                'directions' => self::directionsUrl($head[0], $head[1]),
             ];
         }
 
@@ -75,6 +76,7 @@ class OfficeLocations
                 'lat' => (float) $office->latitude,
                 'lng' => (float) $office->longitude,
                 'url' => route('contact.regional-office') . '#' . $office->anchor(),
+                'directions' => self::directionsUrl((float) $office->latitude, (float) $office->longitude),
             ];
         }
 

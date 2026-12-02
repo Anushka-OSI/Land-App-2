@@ -2,14 +2,9 @@
 <nav class="navbar" id="navbar" role="navigation" aria-label="{{ __('Main navigation') }}">
     <div class="container">
 
-        {{-- Logo --}}
-        <a href="{{ route('home') }}" class="nav-logo" aria-label="{{ __('Department of Land Title Settlement Home') }}">
-            <img src="{{ asset('images/landTitle.jpg') }}" alt="{{ __('Department Emblem') }}" class="nav-logo-img">
-            <div class="nav-logo-text">
-                <div class="dept">{{ __('Department of Land') }}</div>
-                <div class="dept">{{ __('Title Settlement') }}</div>
-                <div class="sub">{{ __('Sri Lanka') }}</div>
-            </div>
+        {{-- Main department logo --}}
+        <a href="{{ route('home') }}" class="main-logo-link" aria-label="{{ __('Department of Land Title Settlement Home') }}">
+            <img src="{{ asset(str_replace(' ', '%20', config('site.logo'))) }}" alt="{{ __('Department of Land Title Settlement') }}" class="main-logo">
         </a>
 
         {{-- Desktop Nav --}}
@@ -71,7 +66,7 @@
                         <div>
 
                             <div style="font-weight:600;font-size:.88rem;">{{ __('Overview') }}</div>
-                            <div style="font-size:.75rem;color:#9ca3af;margin-top:.1rem;">{{ __('Vision, Mission & Aims') }}</div>
+                            <div style="font-size:.75rem;color:#9ca3af;margin-top:.1rem;">{{ __('Vision, Mission & Values') }}</div>
                         </div>
                     </a>
                     <a href="{{ route('about.organization-chart') }}"
@@ -165,10 +160,10 @@
                 </div>
             </li>
 
-            {{-- News & Events --}}
+            {{-- Media Centre: news, announcements and events --}}
             <li class="nav-item" role="none">
                 <a href="{{ route('news') }}" class="nav-link {{ request()->routeIs('news') ? 'active' : '' }}"
-                    role="menuitem" id="nav-news">{{ __('NEWS & EVENTS') }}</a>
+                    role="menuitem" id="nav-news">{{ __('MEDIA CENTRE') }}</a>
             </li>
 
             {{-- FAQ --}}
@@ -178,7 +173,7 @@
 
             {{-- Downloads --}}
             <li class="nav-item" role="none">
-                <a href="#" class="nav-link" role="menuitem" id="nav-downloads">{{ __('DOWNLOADS') }}</a>
+                <a href="{{ route('downloads') }}" class="nav-link {{ request()->routeIs('downloads') ? 'active' : '' }}" role="menuitem" id="nav-downloads">{{ __('DOWNLOADS') }}</a>
             </li>
 
             {{-- Contact Us --}}
@@ -253,22 +248,12 @@
                 </div>
             </li>
 
-            {{-- Find --}}
-            <li class="nav-item" role="none">
-                <a href="{{ route('find') }}" class="nav-link nav-cta" role="menuitem" id="nav-find">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                        style="width:14px;height:14px;">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                    {{ __('FIND LAND') }}
-                </a>
-            </li>
-
             {{-- Language (mobile menu only – on desktop it is in the top bar) --}}
+
             <li class="nav-item nav-language" role="none">
                 @include('partials.language-switcher', ['variant' => 'menu'])
             </li>
+
 
         </ul>
 
