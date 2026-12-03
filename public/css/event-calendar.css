@@ -2,6 +2,9 @@
    Event calendar (partials/event-calendar.blade.php) – every page
    ============================================================ */
 
+/* Keep the fixed calendar tab and its teaser from creating a sideways page scroll on phones. */
+html { overflow-x: clip; }
+
 .cal-fab, .cal-modal {
     --cal-event: var(--green-600);
     --cal-holiday: #c0392b;

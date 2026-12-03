@@ -117,7 +117,7 @@
     "Home | Department of Land Title Settlement | Sri Lanka": "முகப்பு | காணி உரித்து நிர்ணயத் திணைக்களம் | இலங்கை",
     "Homepage hero banner": "முகப்புப் பக்கப் பதாகை",
     "Official Government Portal of Sri Lanka": "இலங்கை அரசாங்கத்தின் உத்தியோகபூர்வ இணையவாசல்",
-    "The Department of<br> <span class=\"highlight\">Land Title Settlement</span>": "<span class=\"highlight\">காணி உரித்து நிர்ணயத்</span><br> திணைக்களம்",
+    "The Department of<br> <span class=\"highlight\">Land Title Settlement</span>": "காணி உரித்து நிர்ணயத்<br><span class=\"highlight\">திணைக்களம்</span>",
     "Securing land ownership rights for every Sri Lankan citizen through transparent title registration and land settlement services across all 25 districts.": "25 மாவட்டங்களிலும் வெளிப்படையான உரித்துப் பதிவு மற்றும் காணி நிர்ணய சேவைகள் மூலம் ஒவ்வொரு இலங்கைப் பிரஜையினதும் காணி உரிமைகளைப் பாதுகாத்தல்.",
     "Search land records by NIC": "தேசிய அடையாள அட்டை இலக்கம் மூலம் காணிப் பதிவுகளைத் தேடுக",
     "NIC Number": "தேசிய அடையாள அட்டை இலக்கம்",
@@ -871,7 +871,5 @@
     "of target": "இலக்கில்",
     ":done of :target (:percent%)": ":target இல் :done (:percent%)",
     "Find the Head Office and the regional offices near you. Click a red dot for directions, or point at it to see the contact details.": "தலைமை அலுவலகத்தையும் உங்களுக்கு அருகிலுள்ள பிராந்திய அலுவலகங்களையும் கண்டறியுங்கள். வழிகாட்டலுக்கு சிவப்புப் புள்ளியைக் கிளிக் செய்யவும், அல்லது தொடர்பு விவரங்களைப் பார்க்க அதன் மீது சுட்டியை வைக்கவும்.",
-    "1st": "1வது",
-    "2nd": "2வது",
-    "3rd": "3வது"
+    "Department of<br> <span class=\"highlight\">Land Title Settlement</span>": "காணி உரித்து நிர்ணயத்<br><span class=\"highlight\">திணைக்களம்</span>"
 }

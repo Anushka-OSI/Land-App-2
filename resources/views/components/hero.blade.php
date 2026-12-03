@@ -48,7 +48,8 @@
                 {{ __('Official Government Portal of Sri Lanka') }}
             </p>
 
-            <h1 id="hero-title" class="hero-in hero-title text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl [&_.highlight]:text-accent" style="--d: .12s">
+            <h1 id="hero-title" class="hero-in hero-title text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl [&_.highlight]:text-accent"
+                style="--d: .12s; font-size: {{ app()->getLocale() === 'en' ? 'clamp(1.75rem, 3.5vw, 2.8rem)' : 'clamp(1.5rem, 3vw, 2.4rem)' }};">
                 {!! __('Department of<br> <span class="highlight">Land Title Settlement</span>') !!}
             </h1>
 

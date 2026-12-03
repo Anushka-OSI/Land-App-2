@@ -82,7 +82,7 @@
 
                     {{-- Podium block: fades into the stage, with a large faint ordinal --}}
                     <div class="lb-podium relative mt-4 flex w-full items-start justify-center overflow-hidden rounded-t-2xl {{ $p['podium'] }} {{ $first ? 'lb-podium--first' : '' }}" aria-hidden="true">
-                        <span class="mt-2 select-none font-black italic leading-none tracking-tight text-white/[0.12] sm:mt-4 {{ $first ? 'text-5xl sm:text-7xl lg:text-8xl' : 'text-3xl sm:text-5xl lg:text-6xl' }}">{{ __($p['ordinal']) }}</span>
+                        <span class="mt-2 select-none font-black italic leading-none tracking-tight text-white/[0.12] sm:mt-4 {{ $first ? 'text-5xl sm:text-7xl lg:text-8xl' : 'text-3xl sm:text-5xl lg:text-6xl' }}">{{ $p['ordinal'] }}</span>
                     </div>
                 </li>
             @endforeach

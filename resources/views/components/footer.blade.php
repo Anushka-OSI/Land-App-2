@@ -140,8 +140,8 @@
             @if($hoLocation)
                 <div class="aspect-video overflow-hidden rounded-2xl bg-white/10">
                     <iframe class="h-full w-full border-0"
-                        src="https://www.openstreetmap.org/export/embed.html?bbox={{ $hoLocation[1] - 0.006 }}%2C{{ $hoLocation[0] - 0.004 }}%2C{{ $hoLocation[1] + 0.006 }}%2C{{ $hoLocation[0] + 0.004 }}&layer=mapnik&marker={{ $hoLocation[0] }}%2C{{ $hoLocation[1] }}"
-                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d700.1994618244074!2d79.9161883216628!3d6.899417767364109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259e51154522b%3A0xf82be5a9f9b4dfb4!2sDepartment%20of%20Land%20Title%20Settlement!5e0!3m2!1sen!2slk!4v1796273637863!5m2!1sen!2slk"
+                        allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                         title="{{ __('Department of Land Title Settlement location') }}"></iframe>
                 </div>
                 <a class="ui-btn-accent mt-4" target="_blank" rel="noopener"

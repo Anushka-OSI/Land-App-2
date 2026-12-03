@@ -117,7 +117,7 @@
     "Home | Department of Land Title Settlement | Sri Lanka": "මුල් පිටුව | ඉඩම් හිමිකම් නිරවුල් කිරීමේ දෙපාර්තමේන්තුව | ශ්‍රී ලංකාව",
     "Homepage hero banner": "මුල් පිටුවේ ප්‍රධාන බැනරය",
     "Official Government Portal of Sri Lanka": "ශ්‍රී ලංකා රජයේ නිල ද්වාරය",
-    "The Department of<br> <span class=\"highlight\">Land Title Settlement</span>": "<span class=\"highlight\">ඉඩම් හිමිකම් නිරවුල් කිරීමේ</span><br> දෙපාර්තමේන්තුව",
+    "The Department of<br> <span class=\"highlight\">Land Title Settlement</span>": "ඉඩම් හිමිකම් නිරවුල් කිරීමේ<br><span class=\"highlight\">දෙපාර්තමේන්තුව</span>",
     "Securing land ownership rights for every Sri Lankan citizen through transparent title registration and land settlement services across all 25 districts.": "දිස්ත්‍රික්ක 25 පුරා විනිවිද පෙනෙන හිමිකම් ලියාපදිංචිය සහ ඉඩම් නිරවුල් කිරීමේ සේවා හරහා සෑම ශ්‍රී ලාංකික පුරවැසියෙකුගේම ඉඩම් අයිතිය සුරක්ෂිත කිරීම.",
     "Search land records by NIC": "ජාතික හැඳුනුම්පත් අංකයෙන් ඉඩම් වාර්තා සොයන්න",
     "NIC Number": "ජාතික හැඳුනුම්පත් අංකය",
@@ -873,5 +873,6 @@
     "Find the Head Office and the regional offices near you. Click a red dot for directions, or point at it to see the contact details.": "ප්‍රධාන කාර්යාලය සහ ඔබට ආසන්න ප්‍රාදේශීය කාර්යාල සොයා ගන්න. මාර්ග උපදෙස් සඳහා රතු තිතක් ක්ලික් කරන්න, නැතහොත් සම්බන්ධතා විස්තර බැලීමට එය මතට කර්සරය ගෙන යන්න.",
     "1st": "1 වන",
     "2nd": "2 වන",
-    "3rd": "3 වන"
+    "3rd": "3 වන",
+    "Department of<br> <span class=\"highlight\">Land Title Settlement</span>": "ඉඩම් හිමිකම් නිරවුල් කිරීමේ<br><span class=\"highlight\">දෙපාර්තමේන්තුව</span>"
 }
