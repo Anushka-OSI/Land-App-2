@@ -201,7 +201,7 @@ ul { list-style: none; }
 .navbar {
     position: sticky;
     top: 0;
-    z-index: 999;
+    z-index: 9999;
     background: var(--white);
     box-shadow: 0 2px 20px rgba(0,0,0,.10);
     transition: var(--transition);
@@ -3372,3 +3372,17 @@ a.office-count:hover { border-color: #d62828; transform: translateY(-2px); box-s
 /* Footer: directions link under the Head Office map */
 .footer-directions { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 700; color: var(--gold-400); }
 .footer-directions:hover { text-decoration: underline; }
+
+/* Give the first homepage minister a clear lead on narrow screens. */
+@media (max-width: 639px) {
+    .minister-card--featured {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        border: 1px solid var(--gray-200);
+        background: var(--green-50);
+        text-align: left;
+    }
+    .minister-card--featured .minister-photo { width: 5rem; }
+    .minister-card--featured > div { margin-top: 0; }
+}

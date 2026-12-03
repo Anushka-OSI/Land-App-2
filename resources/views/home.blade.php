@@ -34,9 +34,11 @@
                     <h2 id="ministers-title" class="mb-5 mt-1 text-2xl font-bold leading-tight text-ink">{{ __('Our Ministers') }}</h2>
                 </div>
 
-                <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-line">
+                <ul class="ministers-list grid grid-cols-1 gap-3 sm:grid-cols-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-line">
                     @foreach($ministers as $minister)
-                        <li class="fade-in lg:py-1"><x-minister-card :minister="$minister" /></li>
+                    <li class="fade-in lg:py-1 minister-item">
+                        <x-minister-card :minister="$minister" :featured="true" />
+                    </li>
                     @endforeach
                 </ul>
             </aside>
