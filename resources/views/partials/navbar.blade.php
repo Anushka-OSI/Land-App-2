@@ -177,7 +177,7 @@
             </li>
 
             {{-- Contact Us --}}
-            <li class="nav-item" role="none">
+            <li class="nav-item contact-nav-item" role="none">
                 <span class="nav-link">{{ __('CONTACT US') }}
 
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
