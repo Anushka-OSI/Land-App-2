@@ -49,7 +49,7 @@
                 {{-- Popular Services – compact tiles from config/service-tiles.php --}}
                 <section id="services" class="scroll-mt-24" aria-labelledby="services-title">
                     <p class="text-sm font-semibold uppercase tracking-wider text-primary">{{ __('What We Offer') }}</p>
-                    <h2 id="services-title" class="mb-5 mt-1 text-2xl font-bold leading-tight text-ink">{{ __('Popular Services') }}</h2>
+                    <h2 id="services-title" class="mb-5 mt-1 text-2xl font-bold leading-tight text-ink">{{ __('Services') }}</h2>
 
                     <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
                         @foreach($tiles as $tile)
@@ -151,7 +151,7 @@
     <section id="stats" class="section bg-primary-dark" aria-labelledby="stats-title">
         <div class="shell">
             <x-section-heading id="stats-title" class="fade-in" :dark="true"
-                eyebrow="Island-Wide Network" title="Our Work in Numbers" />
+                eyebrow="Island-Wide" title="Our Work in Numbers" />
 
             <div @class([
                 'grid gap-4 sm:grid-cols-2 lg:gap-6',

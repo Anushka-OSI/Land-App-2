@@ -43,8 +43,7 @@
     </span>
 
     <span class="flex min-w-0 flex-1 flex-col">
-        <span class="font-bold leading-snug {{ $image ? 'text-white [text-shadow:0_1px_4px_rgb(0_0_0/0.85)]' : 'text-ink' }}">{{ __($tile['title']) }}</span>
-        <span class="mt-0.5 line-clamp-2 text-sm {{ $image ? 'text-white [text-shadow:0_1px_4px_rgb(0_0_0/0.85)]' : 'text-muted' }}">{{ __($tile['description']) }}</span>
+        <span class="font-bold leading-snug {{ $image ? 'text-white [text-shadow:0_1px_4px_rgb(0_0_0/0.85)]' : 'text-ink' }}">{{ __($tile['title']) }}</span>        {{-- <span class="mt-0.5 line-clamp-2 text-sm {{ $image ? 'text-white [text-shadow:0_1px_4px_rgb(0_0_0/0.85)]' : 'text-muted' }}">{{ __($tile['description']) }}</span> --}}
     </span>
 
     <x-icon name="arrow-right" class="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none {{ $image ? 'text-white drop-shadow' : $c['arrow'] }}" />
