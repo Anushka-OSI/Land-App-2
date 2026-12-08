@@ -21,10 +21,10 @@
                 $rtiCards = [
                     ['title' => __('What is RTI?'), 'text' => __('Your right to information under Act No. 12 of 2016, and how to make a request.'),
                         'icon' => 'information-circle', 'color' => 'bg-tile-teal', 'dialog' => 'rti-about'],
-                    ['title' => __('Download Forms'), 'text' => __('Request forms and other documents you may need.'),
-                        'icon' => 'download', 'color' => 'bg-tile-amber', 'url' => route('downloads')],
-                    ['title' => __('FAQ'), 'text' => __('Answers to common questions about our services.'),
-                        'icon' => 'question-mark-circle', 'color' => 'bg-tile-plum', 'url' => route('faq')],
+                    // ['title' => __('Download Forms'), 'text' => __('Request forms and other documents you may need.'),
+                    //     'icon' => 'download', 'color' => 'bg-tile-amber', 'url' => route('downloads')],
+                    // ['title' => __('FAQ'), 'text' => __('Answers to common questions about our services.'),
+                    //     'icon' => 'question-mark-circle', 'color' => 'bg-tile-plum', 'url' => route('faq')],
                 ];
             @endphp
             <ul class="mt-6 grid gap-4 sm:grid-cols-3">
@@ -48,67 +48,11 @@
                 @endforeach
             </ul>
 
-            @if($headOfficers->isNotEmpty() || $regionalOfficers->isNotEmpty())
-                {{-- Filters (work in the browser; without JavaScript every officer is simply shown) --}}
-                <form class="mt-6 grid gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5"
-                    data-rti-filters role="search" aria-label="{{ __('Filter RTI officers') }}" onsubmit="return false">
-                    <label class="block">
-                        <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{{ __('Search') }}</span>
-                        <input type="search" name="q" placeholder="{{ __('Name or designation') }}" autocomplete="off"
-                            class="w-full rounded-lg border-line text-sm focus:border-primary focus:ring-primary">
-                    </label>
-                    <label class="block">
-                        <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{{ __('Office') }}</span>
-                        <select name="office" class="w-full rounded-lg border-line text-sm focus:border-primary focus:ring-primary">
-                            <option value="">{{ __('All offices') }}</option>
-                            @if($headOfficers->isNotEmpty())
-                                <option value="head_office">{{ __('Head Office') }}</option>
-                            @endif
-                            @if($offices->isNotEmpty())
-                                <optgroup label="{{ __('Regional Offices') }}">
-                                    @foreach($offices as $office)
-                                        <option value="office-{{ $office->id }}">{{ $office->textIn('name') }}</option>
-                                    @endforeach
-                                </optgroup>
-                            @endif
-                        </select>
-                    </label>
-                    <label class="block">
-                        <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{{ __('Province') }}</span>
-                        <select name="province" class="w-full rounded-lg border-line text-sm focus:border-primary focus:ring-primary">
-                            <option value="">{{ __('All provinces') }}</option>
-                            @foreach($provinces as $province)
-                                <option value="{{ $province }}">{{ __(\App\Models\RegionalOffice::PROVINCES[$province]) }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-                    <label class="block">
-                        <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{{ __('District') }}</span>
-                        <select name="district" class="w-full rounded-lg border-line text-sm focus:border-primary focus:ring-primary">
-                            <option value="">{{ __('All districts') }}</option>
-                            @foreach($districts as $district)
-                                <option value="{{ $district }}" data-province="{{ \App\Models\RtiOfficer::DISTRICTS[$district] }}">{{ __($district) }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-                    <label class="block">
-                        <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">{{ __('RTI Officer Type') }}</span>
-                        <select name="type" class="w-full rounded-lg border-line text-sm focus:border-primary focus:ring-primary">
-                            <option value="">{{ __('All types') }}</option>
-                            @foreach($types as $type)
-                                <option value="{{ $type }}">{{ __(\App\Models\RtiOfficer::TYPES[$type]) }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-                    <div class="flex justify-end sm:col-span-2 lg:col-span-5">
-                        <button type="reset" class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">{{ __('Clear filters') }}</button>
-                    </div>
-                </form>
-            @endif
+            
 
             <div class="mt-8">
-                @include('partials.rti-officers-table', ['id' => 'rti-head-office', 'heading' => __('Head Office'), 'officers' => $headOfficers])
-                @include('partials.rti-officers-table', ['id' => 'rti-regional-offices', 'heading' => __('Regional Offices'), 'officers' => $regionalOfficers])
+                @include('partials.rti-officers-table', ['id' => 'rti-head-office', 'heading' => __('Designated Officer'), 'officers' => $headOfficers])
+                @include('partials.rti-officers-table', ['id' => 'rti-regional-offices', 'heading' => __('Information Officers'), 'officers' => $regionalOfficers])
             </div>
         </div>
     </section>
