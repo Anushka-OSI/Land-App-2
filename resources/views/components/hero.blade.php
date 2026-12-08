@@ -54,7 +54,7 @@
             </h1>
 
             <p style="--d: .24s" class="hero-in mt-4 max-w-2xl text-base text-white/90 sm:text-lg">
-                {{ __('Securing land ownership rights for every Sri Lankan citizen through transparent title registration and land settlement services across all 25 districts.') }}
+                {{ __('Securing land ownership rights for every Sri Lankan citizen through transparent title registration and land settlement services across Island wide.') }}
             </p>
 
             <div class="hero-in mt-8" style="--d: .36s">

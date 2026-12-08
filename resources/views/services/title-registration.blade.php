@@ -82,7 +82,7 @@
                 <div class="section-header-row mb-4">
                     <div>
                         <span class="section-label">{{ __('Registration of Title Act No. 21 of 1998') }}</span>
-                        <h2 class="section-title">{{ __('Title Registration Process ->') }}</h2>
+                        <h2 class="section-title">{{ __('Title Registration Process') }}</h2>
                     </div>
                 </div>
 

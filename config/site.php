@@ -41,9 +41,9 @@ return [
     'process' => [
         ['title' => 'Area Gazetted', 'description' => 'The area is declared for title registration.', 'icon' => 'speakerphone'],
         ['title' => 'Cadastral Survey', 'description' => 'Every land parcel is surveyed and mapped.', 'icon' => 'map'],
-        ['title' => 'Claims & Investigation', 'description' => 'Owners submit claims; officers verify them.', 'icon' => 'search'],
-        ['title' => 'Title Determined', 'description' => 'The owner is decided and published in the Gazette.', 'icon' => 'clipboard-check'],
-        ['title' => 'Certificate Issued', 'description' => 'A state-guaranteed title certificate is issued.', 'icon' => 'shield-check'],
+        ['title' => 'Claims & Investigation', 'description' => 'Claimants submit claims; officers verify them.', 'icon' => 'search'],
+        ['title' => 'Title Determination', 'description' => 'The title is decided and published in the Gazette.', 'icon' => 'clipboard-check'],
+        ['title' => 'Certification', 'description' => 'A state-guaranteed title certificate is issued.', 'icon' => 'shield-check'],
     ],
 
     // Homepage "Top Performing Regional Offices" leaderboard (under the office map):

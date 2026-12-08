@@ -35,7 +35,7 @@
                         </div>
                         <h2
                             style="font-family: var(--font-heading); color: var(--green-800); margin-bottom: 0.5rem; font-size: 2.2rem;">
-                            {{ __('Land Record Search') }}</h2>
+                            {{ __('Track Your Status') }}</h2>
                         <p style="color: var(--gray-600); font-size: 1.05rem;">{{ __('Enter the cadastral details below to find the current settlement stage') }}</p>
                     </div>
 
@@ -325,7 +325,7 @@
                 ['sub_type', @json(__('Sub Type'))],
                 ['gazette_no', @json(__('Gazette No'))],
                 ['gazette_date', @json(__('Gazette Date'))],
-                // ['certificate_number', 'Certificate No'],    
+                // ['certificate_number', 'Certificate No'],
             ];
 
             // Value of one field; the file number may be in file_no or file_code

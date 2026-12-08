@@ -21,7 +21,7 @@
 
             {{-- Description --}}
             <p class="hero-desc">
-                {{ __('Securing land ownership rights for every Sri Lankan citizen through transparent title registration and land settlement services across all 25 districts.') }}
+                {{ __('Securing land ownership rights for every Sri Lankan citizen through transparent title registration and land settlement services across Island wide.') }}
             </p>
 
             {{-- NIC Search -> opens the Find Land page with ?nic=... --}}
