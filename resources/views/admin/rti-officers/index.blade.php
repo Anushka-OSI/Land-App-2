@@ -9,15 +9,7 @@
     <div class="toolbar">
         <form method="GET" class="filters">
             <input type="hidden" name="level" value="{{ $level }}">
-            @if($regional)
-                <select name="office" class="form-input" onchange="this.form.submit()" aria-label="Regional office">
-                    <option value="">All regional offices</option>
-                    @foreach($offices as $office)
-                        <option value="{{ $office->id }}" @selected((int) request('office') === $office->id)>{{ $office->name }}</option>
-                    @endforeach
-                </select>
-            @endif
-            <input type="search" name="q" value="{{ request('q') }}" placeholder="Search name, designation, email" class="form-input">
+            <input type="search" name="q" value="{{ request('q') }}" placeholder="Search name, email" class="form-input">
             <button type="submit" class="btn btn-light">Search</button>
         </form>
         <div class="toolbar-actions">
@@ -29,7 +21,7 @@
     <p class="page-help">
         The <strong>{{ $regional ? 'Regional Offices' : 'Head Office' }}</strong> table on the website's
         <strong>Right to Information</strong> page, top to bottom by display order.
-        @if($regional) Each officer is linked to a regional office branch. @endif
+        @if($regional) Each officer's office name is typed in the “Office” field. @endif
     </p>
 
     <div class="panel table-panel">
@@ -51,16 +43,15 @@
                     <tr>
                         <td>
                             <a href="{{ route('admin.rti-officers.edit', $item) }}" class="cell-title">{{ $item->full_name }}</a>
-                            <div class="cell-sub">{{ $item->designation }}</div>
                         </td>
                         <td>{{ $item->type_label }}</td>
-                        @if($regional)<td>{{ $item->regionalOffice?->name ?? '—' }}</td>@endif
+                        @if($regional)<td>{{ $item->office_label ?: '—' }}</td>@endif
                         <td>
                             {{ $item->district ?: '—' }}
                             @if($item->province_label)<div class="cell-sub">{{ $item->province_label }}</div>@endif
                         </td>
                         <td class="nowrap">
-                            {{ $item->telephone ?: $item->mobile ?: '—' }}
+                            {{ $item->telephone ?: '—' }}
                             @if($item->email)<div class="cell-sub">{{ $item->email }}</div>@endif
                         </td>
                         <td>{{ $item->sort_order }}</td>
@@ -82,7 +73,7 @@
                 @empty
                     <tr>
                         <td colspan="{{ $regional ? 8 : 7 }}" class="empty">
-                            @if(request()->hasAny(['q', 'office']))
+                            @if(request()->filled('q'))
                                 No officers match this search.
                             @else
                                 No {{ $regional ? 'regional office' : 'Head Office' }} RTI officers yet. Add the first one with “+ Add Officer”.

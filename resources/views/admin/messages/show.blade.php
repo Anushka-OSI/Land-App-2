@@ -23,8 +23,11 @@
                 </div>
                 <div>
                     <dt>Email</dt>
-                    <dd><a href="mailto:{{ $message->email }}">{{ $message->email }}</a></dd>
+                    <dd>@if($message->email)<a href="mailto:{{ $message->email }}">{{ $message->email }}</a>@else — @endif</dd>
                 </div>
+                @if($message->mobile)
+                    <div><dt>Mobile</dt><dd><a href="tel:{{ $message->mobile }}">{{ $message->mobile }}</a></dd></div>
+                @endif
                 @if($message->office)
                     <div>
                         <dt>Office</dt>
@@ -40,8 +43,12 @@
             <div class="message-body">{{ $message->body }}</div>
 
             <div class="form-actions">
-                <a href="mailto:{{ $message->email }}?subject={{ rawurlencode('Re: ' . ($message->subject ?: 'Your question to the Department of Land Title Settlement')) }}"
-                    class="btn btn-primary">Reply by Email</a>
+                @if($message->email)
+                    <a href="mailto:{{ $message->email }}?subject={{ rawurlencode('Re: ' . ($message->subject ?: 'Your question to the Department of Land Title Settlement')) }}"
+                        class="btn btn-primary">Reply by Email</a>
+                @elseif($message->mobile)
+                    <a href="tel:{{ $message->mobile }}" class="btn btn-primary">Call {{ $message->mobile }}</a>
+                @endif
                 <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" class="inline"
                     data-confirm="Delete this message? This cannot be undone.">
                     @csrf

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\RegionalOffice;
 use App\Models\RtiOfficer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -18,17 +17,14 @@ class RtiOfficerController extends Controller
 
         $officers = RtiOfficer::with('regionalOffice')
             ->where('office_level', $level)
-            ->when($level === 'regional' && $request->filled('office'), fn ($q) => $q->where('regional_office_id', $request->query('office')))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = '%' . $request->query('q') . '%';
-                $q->where(fn ($w) => $w->where('name', 'like', $term)->orWhere('designation', 'like', $term)->orWhere('email', 'like', $term));
+                $q->where(fn ($w) => $w->where('name', 'like', $term)->orWhere('email', 'like', $term));
             })
             ->ordered()
             ->get();
 
-        $offices = $level === 'regional' ? RegionalOffice::ordered()->get() : collect();
-
-        return view('admin.rti-officers.index', compact('officers', 'level', 'offices'));
+        return view('admin.rti-officers.index', compact('officers', 'level'));
     }
 
     public function create(Request $request)
@@ -73,7 +69,6 @@ class RtiOfficerController extends Controller
     {
         return view('admin.rti-officers.form', [
             'item' => $item,
-            'offices' => RegionalOffice::ordered()->get(),
         ]);
     }
 
@@ -81,35 +76,21 @@ class RtiOfficerController extends Controller
     {
         $data = $request->validate([
             'office_level'       => ['required', Rule::in(array_keys(RtiOfficer::LEVELS))],
-            'regional_office_id' => 'nullable|required_if:office_level,regional|exists:regional_offices,id',
-            'title'              => ['nullable', Rule::in(RtiOfficer::TITLES)],
+            'office'             => 'nullable|string|max:255',
             'name'               => 'required|string|max:255',
-            'designation'        => 'nullable|string|max:255',
             'rti_type'           => ['required', Rule::in(array_keys(RtiOfficer::TYPES))],
             'district'           => ['nullable', Rule::in(array_keys(RtiOfficer::DISTRICTS))],
-            'address_1'          => 'nullable|string|max:255',
-            'address_2'          => 'nullable|string|max:255',
-            'address_3'          => 'nullable|string|max:255',
+            'address'            => 'nullable|string|max:1000',
             'telephone'          => 'nullable|string|max:50',
-            'fax'                => 'nullable|string|max:50',
-            'mobile'             => 'nullable|string|max:50',
             'email'              => 'nullable|email|max:255',
             'sort_order'         => 'required|integer|min:0|max:100000',
-        ], [
-            'regional_office_id.required_if' => 'Please choose the regional office branch.',
-        ], [
-            'office_level' => 'office',
-            'regional_office_id' => 'regional office',
+        ], [], [
+            'office_level' => 'office level',
+            'office' => 'office',
             'rti_type' => 'RTI officer type',
-            'address_1' => 'address line 1',
-            'address_2' => 'address line 2',
-            'address_3' => 'address line 3',
             'sort_order' => 'display order',
         ]);
 
-        if ($data['office_level'] === 'head_office') {
-            $data['regional_office_id'] = null;
-        }
         $data['is_published'] = $request->boolean('is_published');
 
         return $data;

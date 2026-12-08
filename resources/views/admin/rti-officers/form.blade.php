@@ -19,45 +19,26 @@
         {{-- Which table on the website: Head Office or Regional Offices --}}
         <div class="form-row">
             <div class="form-group">
-                <label for="office_level">Office</label>
+                <label for="office_level">Office level</label>
                 <select id="office_level" name="office_level" class="form-input @error('office_level') is-invalid @enderror">
                     @foreach(\App\Models\RtiOfficer::LEVELS as $key => $label)
                         <option value="{{ $key }}" @selected($level === $key)>{{ $label }}</option>
                     @endforeach
                 </select>
+                <small class="hint">Which table on the website this officer appears in.</small>
                 @error('office_level') <small class="form-error">{{ $message }}</small> @enderror
             </div>
-            <div class="form-group" id="regional-office-field" @if($level !== 'regional') hidden @endif>
-                <label for="regional_office_id">Regional office branch</label>
-                <select id="regional_office_id" name="regional_office_id" class="form-input @error('regional_office_id') is-invalid @enderror">
-                    <option value="">— Choose a branch —</option>
-                    @foreach($offices->groupBy('province_label') as $province => $group)
-                        <optgroup label="{{ $province }}">
-                            @foreach($group as $office)
-                                <option value="{{ $office->id }}" @selected((int) old('regional_office_id', $item->regional_office_id) === $office->id)>{{ $office->name }}</option>
-                            @endforeach
-                        </optgroup>
-                    @endforeach
-                </select>
-                @if($offices->isEmpty())
-                    <small class="hint">No regional offices yet – add them in Offices → Add Regional Offices.</small>
-                @endif
-                @error('regional_office_id') <small class="form-error">{{ $message }}</small> @enderror
+            <div class="form-group">
+                <label for="office">Office</label>
+                <input type="text" id="office" name="office" value="{{ old('office', $item->office) }}" maxlength="255"
+                    placeholder="e.g. Colombo District Office" class="form-input @error('office') is-invalid @enderror">
+                <small class="hint">Shown in the “Office” column – type any name you like.</small>
+                @error('office') <small class="form-error">{{ $message }}</small> @enderror
             </div>
         </div>
 
         {{-- Officer --}}
         <div class="form-row">
-            <div class="form-group form-narrow">
-                <label for="title">Title</label>
-                <select id="title" name="title" class="form-input @error('title') is-invalid @enderror">
-                    <option value="">—</option>
-                    @foreach(\App\Models\RtiOfficer::TITLES as $title)
-                        <option value="{{ $title }}" @selected(old('title', $item->title) === $title)>{{ $title }}</option>
-                    @endforeach
-                </select>
-                @error('title') <small class="form-error">{{ $message }}</small> @enderror
-            </div>
             <div class="form-group">
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" value="{{ old('name', $item->name) }}" maxlength="255"
@@ -67,12 +48,6 @@
         </div>
 
         <div class="form-row">
-            <div class="form-group">
-                <label for="designation">Designation</label>
-                <input type="text" id="designation" name="designation" value="{{ old('designation', $item->designation) }}" maxlength="255"
-                    placeholder="e.g. Assistant Commissioner" class="form-input @error('designation') is-invalid @enderror">
-                @error('designation') <small class="form-error">{{ $message }}</small> @enderror
-            </div>
             <div class="form-group">
                 <label for="rti_type">RTI officer type</label>
                 <select id="rti_type" name="rti_type" class="form-input @error('rti_type') is-invalid @enderror">
@@ -106,27 +81,23 @@
             </div>
         </div>
 
-        <div class="form-row form-row-3">
-            @foreach([1, 2, 3] as $n)
-                <div class="form-group">
-                    <label for="address_{{ $n }}">Address line {{ $n }}</label>
-                    <input type="text" id="address_{{ $n }}" name="address_{{ $n }}" value="{{ old("address_{$n}", $item->{"address_{$n}"}) }}"
-                        maxlength="255" class="form-input @error("address_{$n}") is-invalid @enderror">
-                    @error("address_{$n}") <small class="form-error">{{ $message }}</small> @enderror
-                </div>
-            @endforeach
+        <div class="form-row">
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="3" maxlength="1000"
+                    class="form-input @error('address') is-invalid @enderror">{{ old('address', $item->address) }}</textarea>
+                @error('address') <small class="form-error">{{ $message }}</small> @enderror
+            </div>
         </div>
 
         {{-- Contact --}}
-        <div class="form-row form-row-3">
-            @foreach(['telephone' => 'Telephone', 'fax' => 'Fax', 'mobile' => 'Mobile no.'] as $field => $label)
-                <div class="form-group">
-                    <label for="{{ $field }}">{{ $label }}</label>
-                    <input type="tel" id="{{ $field }}" name="{{ $field }}" value="{{ old($field, $item->$field) }}" maxlength="50"
-                        class="form-input @error($field) is-invalid @enderror">
-                    @error($field) <small class="form-error">{{ $message }}</small> @enderror
-                </div>
-            @endforeach
+        <div class="form-row">
+            <div class="form-group">
+                <label for="telephone">Telephone</label>
+                <input type="tel" id="telephone" name="telephone" value="{{ old('telephone', $item->telephone) }}" maxlength="50"
+                    class="form-input @error('telephone') is-invalid @enderror">
+                @error('telephone') <small class="form-error">{{ $message }}</small> @enderror
+            </div>
         </div>
 
         <div class="form-row">
@@ -160,11 +131,6 @@
     @push('scripts')
         <script>
             (function () {
-                // Branch list only for regional officers
-                const level = document.getElementById('office_level');
-                const branch = document.getElementById('regional-office-field');
-                level.addEventListener('change', () => { branch.hidden = level.value !== 'regional'; });
-
                 // Province follows the district
                 const provinces = @json(collect(\App\Models\RtiOfficer::DISTRICTS)->map(fn ($p) => \App\Models\RegionalOffice::PROVINCES[$p]));
                 const district = document.getElementById('district');

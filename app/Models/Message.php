@@ -21,6 +21,7 @@ class Message extends Model
         'type',
         'name',
         'email',
+        'mobile',
         'subject',
         'office',
         'body',

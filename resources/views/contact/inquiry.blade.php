@@ -159,7 +159,7 @@
                         <form method="POST" action="{{ route('contact.inquiry.submit') }}">
                             @csrf
 
-                            {{-- Row 1: Name & Email --}}
+                            {{-- Row 1: Name & Email or Mobile --}}
                             <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
                                 <div>
                                     <label for="full_name"
@@ -170,11 +170,20 @@
                                 </div>
                                 <div>
                                     <label for="email"
-                                        style="display:block; font-family:var(--font-accent); font-weight:600; font-size:.82rem; color:var(--gray-700); margin-bottom:.45rem; text-transform:uppercase; letter-spacing:.05em;">{{ __('Email Address') }} <span style="color:#dc2626;">*</span></label>
-                                    <input type="email" id="email" name="email" value="{{ old('email') }}" required
+                                        style="display:block; font-family:var(--font-accent); font-weight:600; font-size:.82rem; color:var(--gray-700); margin-bottom:.45rem; text-transform:uppercase; letter-spacing:.05em;">{{ __('Email Address') }}</label>
+                                    <input type="email" id="email" name="email" value="{{ old('email') }}"
                                         placeholder="{{ __('e.g. your@email.com') }}"
                                         style="width:100%; padding:.85rem 1rem; border:1px solid var(--gray-200); border-radius:var(--radius-md); font-family:var(--font-body); font-size:.95rem; outline:none; transition:var(--transition-fast); background:var(--gray-50);">
                                 </div>
+                            </div>
+
+                            <div style="margin-bottom:1.5rem;">
+                                <label for="mobile"
+                                    style="display:block; font-family:var(--font-accent); font-weight:600; font-size:.82rem; color:var(--gray-700); margin-bottom:.45rem; text-transform:uppercase; letter-spacing:.05em;">{{ __('Mobile Number') }}</label>
+                                <input type="tel" id="mobile" name="mobile" value="{{ old('mobile') }}" maxlength="30"
+                                    placeholder="{{ __('e.g. 0771234567') }}"
+                                    style="width:100%; padding:.85rem 1rem; border:1px solid var(--gray-200); border-radius:var(--radius-md); font-family:var(--font-body); font-size:.95rem; outline:none; transition:var(--transition-fast); background:var(--gray-50);">
+                                <small style="display:block; margin-top:.4rem; color:var(--gray-600);">{{ __('Enter an email address or mobile number (at least one is required).') }}</small>
                             </div>
 
                             {{-- Row 2: Subject & Office --}}
@@ -215,7 +224,7 @@
 
                             {{-- Submit --}}
                             <div style="text-align:center;">
-                                <button type="submit" class="btn btn-primary"
+                                <button type="submit" id="inquiry-submit" class="btn btn-primary" disabled
                                     style="padding:1rem 3rem; font-size:1.05rem; width:100%; justify-content:center;">
                                     {{ __('Submit Inquiry') }}
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -236,8 +245,14 @@
 
     {{-- Focus styles --}}
     <style>
+        #inquiry-submit:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
         #full_name:focus,
         #email:focus,
+        #mobile:focus,
         #subject:focus,
         #office:focus,
         #message:focus {
@@ -252,5 +267,25 @@
             }
         }
     </style>
+
+    <script>
+        (() => {
+            const form = document.querySelector('form[action="{{ route('contact.inquiry.submit') }}"]');
+            const email = document.getElementById('email');
+            const mobile = document.getElementById('mobile');
+            const submit = document.getElementById('inquiry-submit');
+
+            if (!form || !email || !mobile || !submit) return;
+
+            const updateSubmitState = () => {
+                const contactProvided = email.value.trim() !== '' || mobile.value.trim() !== '';
+                submit.disabled = !contactProvided || !form.checkValidity();
+            };
+
+            form.addEventListener('input', updateSubmitState);
+            form.addEventListener('change', updateSubmitState);
+            updateSubmitState();
+        })();
+    </script>
 
 @endsection

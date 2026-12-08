@@ -40,7 +40,7 @@
                     <tr class="{{ $message->status === 'new' ? 'row-unread' : '' }}">
                         <td>
                             <div class="cell-title">{{ $message->name }}</div>
-                            <div class="cell-sub">{{ $message->email }}</div>
+                            <div class="cell-sub">{{ $message->email ?: $message->mobile }}</div>
                         </td>
                         <td>
                             <a href="{{ route('admin.messages.show', $message) }}" class="cell-title">

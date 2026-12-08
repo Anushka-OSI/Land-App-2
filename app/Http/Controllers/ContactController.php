@@ -46,7 +46,8 @@ class ContactController extends Controller
     {
         $validated = $request->validate([
             'full_name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'nullable|required_without:mobile|email|max:255',
+            'mobile' => 'nullable|required_without:email|string|max:30',
             'subject' => 'required|string|max:255',
             'office' => 'required|string|max:255',
             'message' => 'required|string|min:10|max:5000',
@@ -56,7 +57,8 @@ class ContactController extends Controller
         Message::create([
             'type'    => 'inquiry',
             'name'    => $validated['full_name'],
-            'email'   => $validated['email'],
+            'email'   => $validated['email'] ?? null,
+            'mobile'  => $validated['mobile'] ?? null,
             'subject' => $validated['subject'],
             'office'  => $validated['office'],
             'body'    => $validated['message'],

@@ -23,8 +23,6 @@ class RtiOfficer extends Model
         'designated_officer'  => 'Designated Officer',
     ];
 
-    public const TITLES = ['Mr.', 'Mrs.', 'Miss', 'Ms.', 'Dr.', 'Rev.', 'Eng.', 'Surv.'];
-
     /** The 25 districts of Sri Lanka => province key (see RegionalOffice::PROVINCES), grouped by province. */
     public const DISTRICTS = [
         'Colombo' => 'western', 'Gampaha' => 'western', 'Kalutara' => 'western',
@@ -39,11 +37,11 @@ class RtiOfficer extends Model
     ];
 
     protected $fillable = [
-        'office_level', 'regional_office_id',
-        'title', 'name', 'designation', 'rti_type',
+        'office_level', 'regional_office_id', 'office',
+        'name', 'rti_type',
         'district',
-        'address_1', 'address_2', 'address_3',
-        'telephone', 'fax', 'mobile', 'email',
+        'address',
+        'telephone', 'email',
         'sort_order', 'is_published',
     ];
 
@@ -89,15 +87,23 @@ class RtiOfficer extends Model
         return self::TYPES[$this->rti_type] ?? (string) $this->rti_type;
     }
 
-    /** "Mr. A. B. Perera" */
-    public function getFullNameAttribute(): string
+    /** Free-text office name entered by the admin, falling back to the linked branch or "Head Office". */
+    public function getOfficeLabelAttribute(): string
     {
-        return trim(($this->title ? $this->title . ' ' : '') . $this->name);
+        if (filled($this->office)) {
+            return (string) $this->office;
+        }
+
+        if ($this->isHeadOffice()) {
+            return self::LEVELS['head_office'];
+        }
+
+        return (string) ($this->regionalOffice?->textIn('name') ?? '');
     }
 
-    /** Address lines that are filled in. */
-    public function addressLines(): array
+    /** The officer's name (no title). */
+    public function getFullNameAttribute(): string
     {
-        return array_values(array_filter([$this->address_1, $this->address_2, $this->address_3], 'filled'));
+        return (string) $this->name;
     }
 }
