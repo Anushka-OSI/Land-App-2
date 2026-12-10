@@ -110,6 +110,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/head-office-details', [Admin\HeadOfficeDetailsController::class, 'edit'])->name('head-office-details.edit');
         Route::put('/head-office-details', [Admin\HeadOfficeDetailsController::class, 'update'])->name('head-office-details.update');
         Route::resource('head-office', Admin\HeadOfficeDivisionController::class)->except('show');
+        Route::post('/regional-offices/commissioner-photo', [Admin\RegionalOfficeController::class, 'updateCommissionerPhoto'])
+            ->name('regional-offices.commissioner-photo.update');
+        Route::delete('/regional-offices/commissioner-photo', [Admin\RegionalOfficeController::class, 'removeCommissionerPhoto'])
+            ->name('regional-offices.commissioner-photo.destroy');
         Route::resource('regional-offices', Admin\RegionalOfficeController::class)->except('show');
         Route::resource('rti-officers', Admin\RtiOfficerController::class)->except('show');
         Route::resource('ministers', Admin\MinisterController::class)->except('show');

@@ -26,6 +26,44 @@
     <p class="page-help">District offices listed on <strong>Contact Us → Regional Offices</strong>, grouped by province.
         Each office also appears in the office list of the Contact Us inquiry form.</p>
 
+    {{-- Regional Commissioner photo shown at the top of the public Regional Offices page --}}
+    <div class="panel" style="padding:1.25rem; margin-bottom:1.5rem;">
+        <h2 style="margin:0 0 .25rem; font-size:1.05rem;">Regional Commissioner photo</h2>
+        <p class="page-help" style="margin:0 0 1rem;">Shown as a small portrait at the top of
+            <strong>Contact Us → Regional Offices</strong>.</p>
+
+        <div style="display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+            @if($commissionerPhoto)
+                <img src="{{ $commissionerPhoto }}" alt="Regional Commissioner" width="96" height="96"
+                    style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);">
+            @else
+                <div style="width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;background:#eef2f6;color:#64748b;font-size:.75rem;padding:.5rem;">
+                    No photo yet
+                </div>
+            @endif
+
+            <form method="POST" enctype="multipart/form-data"
+                action="{{ route('admin.regional-offices.commissioner-photo.update') }}"
+                style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+                @csrf
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="form-input">
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+
+            @if($commissionerPhoto)
+                <form method="POST" action="{{ route('admin.regional-offices.commissioner-photo.destroy') }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger"
+                        data-confirm="Remove the Regional Commissioner photo?">Remove</button>
+                </form>
+            @endif
+        </div>
+
+        @error('photo') <small class="form-error" style="display:block;margin-top:.5rem;">{{ $message }}</small> @enderror
+        <p class="hint" style="margin:.5rem 0 0;">JPG, PNG or WEBP, up to 5 MB. A square portrait looks best.</p>
+    </div>
+
     <div class="panel table-panel">
         <table class="table">
             <thead>

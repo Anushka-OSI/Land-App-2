@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\RequiresAllLanguages;
 use App\Http\Controllers\Controller;
 use App\Models\RegionalOffice;
 use App\Support\OfficeLocations;
+use App\Support\RegionalCommissioner;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -29,7 +30,10 @@ class RegionalOfficeController extends Controller
             ->ordered()
             ->get();
 
-        return view('admin.regional-offices.index', compact('offices'));
+        return view('admin.regional-offices.index', [
+            'offices' => $offices,
+            'commissionerPhoto' => RegionalCommissioner::photoUrl(),
+        ]);
     }
 
     public function create(Request $request)
@@ -69,6 +73,32 @@ class RegionalOfficeController extends Controller
         $regional_office->delete();
 
         return redirect()->route('admin.regional-offices.index')->with('success', 'Regional office deleted.');
+    }
+
+    /** Upload / replace the Regional Commissioner photo shown on the public page. */
+    public function updateCommissionerPhoto(Request $request)
+    {
+        $request->validate([
+            'photo' => 'required|image|mimes:jpg,jpeg,png,webp|max:' . RegionalCommissioner::MAX_PHOTO_KB,
+        ], [
+            'photo.required' => 'Please choose a photo to upload.',
+            'photo.image' => 'The photo must be an image.',
+            'photo.mimes' => 'The photo must be a JPG, PNG or WEBP file.',
+            'photo.max' => 'The photo must be 5 MB or smaller.',
+            'photo.uploaded' => 'The photo failed to upload. It must be 5 MB or smaller.',
+        ]);
+
+        RegionalCommissioner::save($request->file('photo'));
+
+        return redirect()->route('admin.regional-offices.index')->with('success', 'Regional Commissioner photo saved.');
+    }
+
+    /** Remove the Regional Commissioner photo. */
+    public function removeCommissionerPhoto()
+    {
+        RegionalCommissioner::remove();
+
+        return redirect()->route('admin.regional-offices.index')->with('success', 'Regional Commissioner photo removed.');
     }
 
     private function validated(Request $request): array

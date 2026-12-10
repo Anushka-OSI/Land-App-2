@@ -7,6 +7,7 @@ use App\Models\Message;
 use App\Models\RegionalOffice;
 use App\Support\HeadOfficeDetails;
 use App\Support\OfficeLocations;
+use App\Support\RegionalCommissioner;
 use Illuminate\Http\Request;
 
 /**
@@ -118,6 +119,10 @@ class ContactController extends Controller
 
         $provinceCount = collect($districts)->pluck('province')->unique()->count();
 
-        return view('contact.regional-office', compact('districts', 'provinceCount'));
+        return view('contact.regional-office', [
+            'districts' => $districts,
+            'provinceCount' => $provinceCount,
+            'commissionerPhoto' => RegionalCommissioner::photoUrl(),
+        ]);
     }
 }

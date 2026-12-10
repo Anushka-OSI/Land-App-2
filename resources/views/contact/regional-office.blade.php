@@ -23,6 +23,15 @@
                 <p class="section-subtitle">{{ __('All regional offices grouped by province for easy navigation') }}</p>
             </div>
 
+            {{-- Regional Commissioner photo (Admin → Regional Offices) --}}
+            @if($commissionerPhoto)
+                <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-bottom:2.25rem;">
+                    <img src="{{ $commissionerPhoto }}" alt="{{ __('Regional Commissioner') }}"
+                        style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 25px rgba(0,0,0,.15);">
+                    <span class="section-label" style="margin:0;">{{ __('Regional Commissioner') }}</span>
+                </div>
+            @endif
+
             {{-- Search / Filter Bar --}}
             <div class="ro-filter-bar reveal">
                 <div class="ro-search-wrap">
