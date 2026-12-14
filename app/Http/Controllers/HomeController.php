@@ -73,9 +73,9 @@ class HomeController extends Controller
                     $leaderboard = collect($rows)
                         ->filter(fn ($row) => is_array($row))
                         ->map(fn ($row) => [
-                            'english_name' => $row['ag_english_name'] ?? $row['ag english name'] ?? '',
-                            'sinhala_name' => $row['ag_sinhala_name'] ?? $row['ag sinhala name'] ?? '',
-                            'total' => $row['total'] ?? 0,
+                            'english_name' => $row['ag_english_name'] ?? $row['ag english name'] ?? $row['ag_name'] ?? $row['name'] ?? '',
+                            'sinhala_name' => $row['ag_sinhala_name'] ?? $row['ag sinhala name'] ?? $row['sinhala_name'] ?? '',
+                            'total' => $row['total_count'] ?? $row['total'] ?? $row['count'] ?? 0,
                         ])
                         ->take(6)
                         ->values()
@@ -93,7 +93,7 @@ class HomeController extends Controller
                 'rank' => $rank,
             ]);
         }
-        $leaderboardMeta = ['sample' => false, 'period' => ''];
+        $leaderboardMeta = ['sample' => false, 'period' => now()->locale(app()->getLocale())->translatedFormat('F Y')];
 
         return view('home', compact('stats', 'ministers', 'announcements', 'latestNews', 'latestEvents', 'officeMap', 'leaderboard', 'leaderboardMeta'));
     }
