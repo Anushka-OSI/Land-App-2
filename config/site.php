@@ -46,23 +46,6 @@ return [
         ['title' => 'Certification', 'description' => 'A state-guaranteed title certificate is issued.', 'icon' => 'shield-check'],
     ],
 
-    // Homepage "Top Performing Regional Offices" leaderboard (under the office map):
-    // office names in rank order – the first 3 on the podium, the next 3 in the list below.
-    // TODO: SAMPLE NAMES for the design only – replace with the real ranking (later from the admin panel).
-    // While 'sample' is true the section shows a "Sample data" label so nobody takes the ranking as real.
-    'leaderboard' => [
-        'sample' => true,
-        'period' => '2026',
-        'offices' => [
-            'Gampaha District Office',
-            'Kurunegala District Office',
-            'Kandy District Office',
-            'Galle District Office',
-            'Anuradhapura District Office',
-            'Ratnapura District Office',
-        ],
-    ],
-
     // Social media links in the footer: Admin → Social Media (App\Support\SocialLinks).
 
 ];

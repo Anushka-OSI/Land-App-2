@@ -44,19 +44,22 @@
             @error('title') <small class="form-error">{{ $message }}</small> @enderror
         </div>
 
-        {{-- File --}}
-        <div class="form-group">
-            <label for="file">File <span class="hint">(PDF, Word, Excel, PowerPoint, OpenDocument, text, JPG or PNG – up to 20 MB{{ $item->exists ? '; choose a file only to replace the current one' : '' }})</span></label>
-            @if($item->exists)
-                <p style="margin:0 0 .5rem;">
-                    Current file: <a href="{{ $item->url() }}" target="_blank">{{ $item->original_name }}</a>
-                    <span class="hint">({{ $item->typeLabel() }}, {{ $item->sizeLabel() }})</span>
-                </p>
-            @endif
-            <input type="file" id="file" name="file" accept="{{ collect(array_keys(\App\Models\Download::TYPES))->map(fn ($e) => '.' . $e)->implode(',') }}"
-                class="form-input @error('file') is-invalid @enderror">
-            @error('file') <small class="form-error">{{ $message }}</small> @enderror
-        </div>
+        {{-- Language files --}}
+        <fieldset class="form-group faq-translation">
+            <legend>Document files <span class="hint">(all three required when adding; choose a file to replace it, up to 20 MB each)</span></legend>
+            @foreach(['en' => ['English', ''], 'si' => ['Sinhala', '_si'], 'ta' => ['Tamil', '_ta']] as $lang => [$label, $suffix])
+                @php $path = $lang === 'en' ? $item->path : $item->{"path_{$lang}"}; $original = $lang === 'en' ? $item->original_name : $item->{"original_name_{$lang}"}; @endphp
+                <div class="form-group">
+                    <label for="file{{ $suffix }}">{{ $label }} file</label>
+                    @if($path)
+                        <p style="margin:0 0 .5rem;">Current file: <a href="{{ $item->languageFileUrl($lang) }}" target="_blank">{{ $original }}</a></p>
+                    @endif
+                    <input type="file" id="file{{ $suffix }}" name="file{{ $suffix }}" accept="{{ collect(array_keys(\App\Models\Download::TYPES))->map(fn ($e) => '.' . $e)->implode(',') }}"
+                        class="form-input @error("file{$suffix}") is-invalid @enderror">
+                    @error("file{$suffix}") <small class="form-error">{{ $message }}</small> @enderror
+                </div>
+            @endforeach
+        </fieldset>
 
         {{-- Sinhala and Tamil names – required, content is added in all 3 languages --}}
         <fieldset class="form-group faq-translation">

@@ -66,22 +66,35 @@ class DownloadController extends Controller
     /** Opens the document in the browser (PDF, images, text) or downloads it (?save=1, other types). */
     public function file(Request $request, Download $download): StreamedResponse
     {
+        return $this->streamFile($request, $download, 'en');
+    }
+
+    public function languageFile(Request $request, Download $download, string $language): StreamedResponse
+    {
+        return $this->streamFile($request, $download, $language);
+    }
+
+    private function streamFile(Request $request, Download $download, string $language): StreamedResponse
+    {
         $download->load('category.parent');
         $visible = $download->isVisible();
         abort_unless($visible || $request->user()?->is_admin, 404);
 
         $disk = Storage::disk(Download::DISK);
-        abort_unless($disk->exists($download->path), 404);
+        $path = $download->filePathFor($language);
+        $extension = $download->fileExtensionFor($language);
+        abort_unless($path && $extension && $disk->exists($path), 404);
 
-        $inline = $download->canView() && ! $request->boolean('save');
+        $inline = in_array($extension, Download::VIEWABLE, true) && ! $request->boolean('save');
+        $name = trim(preg_replace('/[\\\\\/:*?"<>|\x00-\x1F]+/u', ' ', pathinfo($download->fileNameFor($language) ?: 'document', PATHINFO_FILENAME))) ?: 'document';
 
-        return $disk->response($download->path, null, [
-            'Content-Type' => $download->contentType(),
+        return $disk->response($path, null, [
+            'Content-Type' => Download::TYPES[$extension] ?? 'application/octet-stream',
             // Name in the visitor's language, with an English (ASCII) name for older browsers
             'Content-Disposition' => HeaderUtils::makeDisposition(
                 $inline ? HeaderUtils::DISPOSITION_INLINE : HeaderUtils::DISPOSITION_ATTACHMENT,
-                $download->downloadName(),
-                $download->asciiDownloadName(),
+                $name . '.' . $extension,
+                (\Illuminate\Support\Str::slug((string) $download->title) ?: 'document') . '.' . $extension,
             ),
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => $visible ? 'public, max-age=3600' : 'private, no-store',

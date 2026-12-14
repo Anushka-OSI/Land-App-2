@@ -1,12 +1,11 @@
 {{--
-    Homepage: "Top Performing Regional Offices" leaderboard under the office map – office names only.
+    Homepage: "Top Performing Regional Offices" leaderboard under the office map.
     A dark olive stage with soft light rays: the top 3 stand on a podium (2nd · 1st · 3rd) under
     gold / silver / bronze crowns, and the podium blocks fade into the background with a large
     "1st / 2nd / 3rd". Ranks 4–6 sit in a row below. Every place also shows its number, so the
     rank never depends on colour alone.
 
-    Needs $leaderboard (rows: name, rank) and $leaderboardMeta (sample, period) – HomeController,
-    from config('site.leaderboard').
+    Needs $leaderboard (rows: english_name, sinhala_name, total, rank) and $leaderboardMeta – HomeController.
 --}}
 @php
     $top = $leaderboard->take(3);
@@ -75,7 +74,9 @@
                     <span class="mt-2 flex items-center justify-center rounded-full font-extrabold text-ink shadow-lift ring-4 ring-white/15 {{ $p['badge'] }} {{ $first ? 'h-10 w-10 text-lg sm:h-12 sm:w-12 sm:text-xl' : 'h-8 w-8 text-sm sm:h-10 sm:w-10 sm:text-base' }}"
                         aria-label="{{ __('Rank :rank', ['rank' => $o['rank']]) }}">{{ $o['rank'] }}</span>
 
-                    <h3 class="mt-3 px-1 text-center font-bold leading-snug [text-shadow:0_2px_8px_rgb(0_0_0/0.35)] {{ $first ? 'text-sm text-[#FFE27A] sm:text-xl lg:text-2xl' : 'text-xs sm:text-base lg:text-lg' }}">{{ __($o['name']) }}</h3>
+                    @php $name = app()->getLocale() === 'si' ? ($o['sinhala_name'] ?: $o['english_name']) : ($o['english_name'] ?: $o['sinhala_name']); @endphp
+                    <h3 class="mt-3 px-1 text-center font-bold leading-snug [text-shadow:0_2px_8px_rgb(0_0_0/0.35)] {{ $first ? 'text-sm text-[#FFE27A] sm:text-xl lg:text-2xl' : 'text-xs sm:text-base lg:text-lg' }}">{{ $name !== '' ? $name : '—' }}</h3>
+                    <span class="mt-1 text-xs font-semibold text-white/75">{{ number_format((float) $o['total']) }}</span>
                     @if($first)
                         <span class="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/70 sm:text-xs">{{ __('Top office') }}</span>
                     @endif
@@ -95,7 +96,9 @@
                     <li class="flex items-center gap-3 rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10 transition hover:bg-white/10">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 font-extrabold text-white ring-1 ring-white/20"
                             aria-label="{{ __('Rank :rank', ['rank' => $o['rank']]) }}">{{ $o['rank'] }}</span>
-                        <span class="min-w-0 font-semibold leading-snug text-white/90">{{ __($o['name']) }}</span>
+                        @php $name = app()->getLocale() === 'si' ? ($o['sinhala_name'] ?: $o['english_name']) : ($o['english_name'] ?: $o['sinhala_name']); @endphp
+                        <span class="min-w-0 flex-1 font-semibold leading-snug text-white/90">{{ $name !== '' ? $name : '—' }}</span>
+                        <span class="text-sm font-bold text-accent">{{ number_format((float) $o['total']) }}</span>
                         <x-icon name="trophy" class="ml-auto h-5 w-5 shrink-0 text-white/30" :stroke="1.75" />
                     </li>
                 @endforeach

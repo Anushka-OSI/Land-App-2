@@ -32,6 +32,7 @@ Route::get('/contact/regional-office', [ContactController::class, 'regionalOffic
 // Downloads – categories and documents from Admin → Downloads
 Route::get('/downloads', [DownloadController::class, 'index'])->name('downloads');
 Route::get('/downloads/category/{category}', [DownloadController::class, 'category'])->whereNumber('category')->name('downloads.category');
+Route::get('/downloads/{download}/file/{language}', [DownloadController::class, 'languageFile'])->whereNumber('download')->whereIn('language', ['en', 'si', 'ta'])->name('downloads.file.language');
 Route::get('/downloads/{download}', [DownloadController::class, 'file'])->whereNumber('download')->name('downloads.file');
 
 // Right to Information (TODO: page content to be supplied)

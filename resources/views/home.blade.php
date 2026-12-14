@@ -204,9 +204,7 @@
         </section> --}}
     @endif
 
-    {{-- 5. Regional Office Progress – leaderboard of the top 6 regional offices (sample figures for now) --}}
-    @if($leaderboard->isNotEmpty())
-        @include('partials.progress-leaderboard')
-    @endif
+    {{-- 5. Regional Office Progress – live leaderboard from the website API --}}
+    @include('partials.progress-leaderboard')
 
 @endsection

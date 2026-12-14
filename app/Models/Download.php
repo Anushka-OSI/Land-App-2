@@ -33,6 +33,8 @@ class Download extends Model
         'download_category_id',
         'title', 'title_si', 'title_ta',
         'language', 'path', 'original_name', 'extension', 'size',
+        'path_si', 'original_name_si', 'extension_si', 'size_si',
+        'path_ta', 'original_name_ta', 'extension_ta', 'size_ta',
         'sort_order', 'is_published',
     ];
 
@@ -40,6 +42,8 @@ class Download extends Model
         'is_published' => 'boolean',
         'sort_order' => 'integer',
         'size' => 'integer',
+        'size_si' => 'integer',
+        'size_ta' => 'integer',
     ];
 
     public function category(): BelongsTo
@@ -135,9 +139,48 @@ class Download extends Model
 
     public function deleteFile(): void
     {
-        if ($this->path) {
-            Storage::disk(self::DISK)->delete($this->path);
-        }
+        Storage::disk(self::DISK)->delete(array_filter([$this->path, $this->path_si, $this->path_ta]));
+    }
+
+    public function filePathFor(string $language): ?string
+    {
+        return match ($language) {
+            'si' => $this->path_si,
+            'ta' => $this->path_ta,
+            default => $this->path,
+        };
+    }
+
+    public function fileExtensionFor(string $language): ?string
+    {
+        return match ($language) {
+            'si' => $this->extension_si,
+            'ta' => $this->extension_ta,
+            default => $this->extension,
+        };
+    }
+
+    public function fileNameFor(string $language): ?string
+    {
+        return match ($language) {
+            'si' => $this->original_name_si,
+            'ta' => $this->original_name_ta,
+            default => $this->original_name,
+        };
+    }
+
+    public function fileSizeFor(string $language): ?int
+    {
+        return match ($language) {
+            'si' => $this->size_si,
+            'ta' => $this->size_ta,
+            default => $this->size,
+        };
+    }
+
+    public function languageFileUrl(string $language): string
+    {
+        return route('downloads.file.language', ['download' => $this->id, 'language' => $language]);
     }
 
     protected static function booted(): void

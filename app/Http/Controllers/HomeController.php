@@ -8,6 +8,7 @@ use App\Models\News;
 use App\Models\RegionalOffice;
 use App\Support\HeadOfficeDetails;
 use App\Support\OfficeLocations;
+use Illuminate\Support\Facades\Http;
 
 class HomeController extends Controller
 {
@@ -61,14 +62,38 @@ class HomeController extends Controller
             'regionalCount' => RegionalOffice::published()->count(),
         ];
 
-        // Top Performing Regional Offices – the first 6 names in rank order (config('site.leaderboard'), sample names for now)
-        $board = config('site.leaderboard', []);
-        $leaderboard = collect($board['offices'] ?? [])
-            ->filter()
-            ->take(6)
-            ->values()
-            ->map(fn ($name, $i) => ['name' => $name, 'rank' => $i + 1]);
-        $leaderboardMeta = ['sample' => (bool) ($board['sample'] ?? false), 'period' => $board['period'] ?? ''];
+        // Live regional progress from the website API. Keep the homepage available if the API is down.
+        $leaderboard = collect();
+        $websiteUrl = rtrim((string) config('services.website.url'), '/');
+        if ($websiteUrl !== '') {
+            try {
+                $payload = Http::acceptJson()->timeout(8)->get($websiteUrl.'/web-site-leaderboard')->json();
+                $rows = data_get($payload, 'data', $payload);
+                if (is_array($rows)) {
+                    $leaderboard = collect($rows)
+                        ->filter(fn ($row) => is_array($row))
+                        ->map(fn ($row) => [
+                            'english_name' => $row['ag_english_name'] ?? $row['ag english name'] ?? '',
+                            'sinhala_name' => $row['ag_sinhala_name'] ?? $row['ag sinhala name'] ?? '',
+                            'total' => $row['total'] ?? 0,
+                        ])
+                        ->take(6)
+                        ->values()
+                        ->map(fn ($row, $i) => $row + ['rank' => $i + 1]);
+                }
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+        if ($leaderboard->isEmpty()) {
+            $leaderboard = collect(range(1, 6))->map(fn ($rank) => [
+                'english_name' => '',
+                'sinhala_name' => '',
+                'total' => 0,
+                'rank' => $rank,
+            ]);
+        }
+        $leaderboardMeta = ['sample' => false, 'period' => ''];
 
         return view('home', compact('stats', 'ministers', 'announcements', 'latestNews', 'latestEvents', 'officeMap', 'leaderboard', 'leaderboardMeta'));
     }

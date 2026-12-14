@@ -64,7 +64,9 @@ class DownloadController extends Controller
     public function store(Request $request)
     {
         $download = new Download($this->validated($request, true));
-        $this->storeFile($request->file('file'), $download);
+        foreach (['en' => 'file', 'si' => 'file_si', 'ta' => 'file_ta'] as $language => $field) {
+            $this->storeFile($request->file($field), $download, $language);
+        }
         $download->save();
 
         return redirect()->route('admin.downloads.index', ['category' => $download->download_category_id])
@@ -80,14 +82,15 @@ class DownloadController extends Controller
     {
         $download->fill($this->validated($request, false));
 
-        if ($request->hasFile('file')) {
-            $old = $download->path;
-            $this->storeFile($request->file('file'), $download);
-            $download->save();
-            Storage::disk(Download::DISK)->delete($old);
-        } else {
-            $download->save();
+        $oldPaths = [];
+        foreach (['en' => 'file', 'si' => 'file_si', 'ta' => 'file_ta'] as $language => $field) {
+            if ($request->hasFile($field)) {
+                $oldPaths[] = $download->filePathFor($language);
+                $this->storeFile($request->file($field), $download, $language);
+            }
         }
+        $download->save();
+        Storage::disk(Download::DISK)->delete(array_filter($oldPaths));
 
         return redirect()->route('admin.downloads.index', ['category' => $download->download_category_id])
             ->with('success', 'Document updated.');
@@ -108,11 +111,14 @@ class DownloadController extends Controller
             'title_si'    => 'nullable|string|max:255',
             'title_ta'    => 'nullable|string|max:255',
             'language'    => ['nullable', Rule::in(Languages::codes())],
-            'file'        => [$creating ? 'required' : 'nullable', 'file', 'max:' . Download::MAX_KB,
-                'extensions:' . implode(',', array_keys(Download::TYPES))],
+            'file'        => [$creating ? 'required' : 'nullable', 'file', 'max:' . Download::MAX_KB, 'extensions:' . implode(',', array_keys(Download::TYPES))],
+            'file_si'     => [$creating ? 'required' : 'nullable', 'file', 'max:' . Download::MAX_KB, 'extensions:' . implode(',', array_keys(Download::TYPES))],
+            'file_ta'     => [$creating ? 'required' : 'nullable', 'file', 'max:' . Download::MAX_KB, 'extensions:' . implode(',', array_keys(Download::TYPES))],
             'sort_order'  => 'required|integer|min:0|max:100000',
         ], [
-            'file.required' => 'Please choose the document file.',
+            'file.required' => 'Please choose the English document file.',
+            'file_si.required' => 'Please choose the Sinhala document file.',
+            'file_ta.required' => 'Please choose the Tamil document file.',
             'file.max' => 'The file must be 20 MB or smaller.',
             'file.uploaded' => 'The file failed to upload. It must be 20 MB or smaller.',
             'file.extensions' => 'The file must be a PDF, Word, Excel, PowerPoint, OpenDocument, text, JPG or PNG file.',
@@ -126,22 +132,23 @@ class DownloadController extends Controller
             'Document name' => self::englishBaseColumns('title'),
         ]);
 
-        unset($data['file']);
+        unset($data['file'], $data['file_si'], $data['file_ta']);
         $data['language'] = $data['language'] ?? null;
         $data['is_published'] = $request->boolean('is_published');
 
         return $data;
     }
 
-    private function storeFile(UploadedFile $file, Download $download): void
+    private function storeFile(UploadedFile $file, Download $download, string $language): void
     {
         $extension = strtolower($file->getClientOriginalExtension());
+        $suffix = $language === 'en' ? '' : "_{$language}";
 
         $download->fill([
-            'path' => $file->storeAs(Download::FOLDER, Str::uuid() . '.' . $extension, Download::DISK),
-            'original_name' => mb_substr($file->getClientOriginalName(), 0, 255),
-            'extension' => $extension,
-            'size' => $file->getSize(),
+            "path{$suffix}" => $file->storeAs(Download::FOLDER, Str::uuid() . '.' . $extension, Download::DISK),
+            "original_name{$suffix}" => mb_substr($file->getClientOriginalName(), 0, 255),
+            "extension{$suffix}" => $extension,
+            "size{$suffix}" => $file->getSize(),
         ]);
     }
 }
