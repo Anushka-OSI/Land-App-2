@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CoreValue;
+use App\Support\CitizenCharter;
 use Illuminate\Http\Request;
 
 class AboutController extends Controller
@@ -53,6 +54,13 @@ class AboutController extends Controller
     {
         $aims = $this->getAims();
         return view('about.aims', compact('aims'));
+    }
+
+    public function citizenCharter()
+    {
+        return view('about.citizen-charter', [
+            'fileUrl' => CitizenCharter::url(),
+        ]);
     }
 
     private function getAims(): array

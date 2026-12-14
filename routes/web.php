@@ -63,6 +63,7 @@ Route::prefix('about')->name('about')->group(function () {
     Route::get('/overview', [AboutController::class, 'overview'])->name('.overview');
     Route::get('/organization-chart', [AboutController::class, 'organizationChart'])->name('.organization-chart');
     Route::get('/aims', [AboutController::class, 'aims'])->name('.aims');
+    Route::get('/citizen-charter', [AboutController::class, 'citizenCharter'])->name('.citizen-charter');
 });
 
 // Services & Subcategories
@@ -121,6 +122,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/values/vision-mission', [Admin\VisionMissionController::class, 'edit'])->name('values.vision-mission.edit');
         Route::put('/values/vision-mission', [Admin\VisionMissionController::class, 'update'])->name('values.vision-mission.update');
         Route::resource('values', Admin\CoreValueController::class)->except('show');
+        Route::get('/citizen-charter', [Admin\CitizenCharterController::class, 'edit'])->name('citizen-charter.edit');
+        Route::put('/citizen-charter', [Admin\CitizenCharterController::class, 'update'])->name('citizen-charter.update');
+        Route::delete('/citizen-charter', [Admin\CitizenCharterController::class, 'destroy'])->name('citizen-charter.destroy');
         Route::resource('download-categories', Admin\DownloadCategoryController::class)->except('show')
             ->names('downloads.categories')->parameters(['download-categories' => 'category']);
         Route::resource('downloads', Admin\DownloadController::class)->except('show');
