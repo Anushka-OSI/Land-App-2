@@ -29,6 +29,7 @@ class RegionalOffice extends Model
         'name', 'name_si', 'name_ta',
         'address', 'address_si', 'address_ta',
         'phone', 'email',
+        'commissioner_name', 'commissioner_photo',
         'latitude', 'longitude',
         'sort_order', 'is_published',
     ];

@@ -7,7 +7,6 @@ use App\Models\Message;
 use App\Models\RegionalOffice;
 use App\Support\HeadOfficeDetails;
 use App\Support\OfficeLocations;
-use App\Support\RegionalCommissioner;
 use Illuminate\Http\Request;
 
 /**
@@ -113,6 +112,8 @@ class ContactController extends Controller
             'phone' => $o->phone ?: '—',
             'email' => $o->email ?: '—',
             'address' => $o->textIn('address') ?: '—',
+            'commissioner_name' => $o->commissioner_name,
+            'commissioner_photo' => $o->commissioner_photo ? asset('storage/' . $o->commissioner_photo) : null,
             'anchor' => $o->anchor(),
             'location' => $o->hasLocation() ? [(float) $o->latitude, (float) $o->longitude] : null,
         ])->all();
@@ -122,7 +123,6 @@ class ContactController extends Controller
         return view('contact.regional-office', [
             'districts' => $districts,
             'provinceCount' => $provinceCount,
-            'commissionerPhoto' => RegionalCommissioner::photoUrl(),
         ]);
     }
 }

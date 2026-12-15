@@ -6,7 +6,7 @@
 
     <a href="{{ route('admin.regional-offices.index') }}" class="back-link">&larr; Back to Regional Offices</a>
 
-    <form method="POST"
+    <form method="POST" enctype="multipart/form-data"
         action="{{ $item->exists ? route('admin.regional-offices.update', $item) : route('admin.regional-offices.store') }}"
         class="panel form-panel" novalidate>
         @csrf
@@ -33,6 +33,32 @@
                 @error('province') <small class="form-error">{{ $message }}</small> @enderror
             </div>
         </div>
+
+        <fieldset class="form-group">
+            <legend>Regional Commissioner <span class="hint">(for this office)</span></legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="commissioner_name">Commissioner name</label>
+                    <input type="text" id="commissioner_name" name="commissioner_name"
+                        value="{{ old('commissioner_name', $item->commissioner_name) }}" maxlength="255"
+                        class="form-input @error('commissioner_name') is-invalid @enderror">
+                    @error('commissioner_name') <small class="form-error">{{ $message }}</small> @enderror
+                </div>
+                <div class="form-group">
+                    <label for="commissioner_photo">Commissioner photo</label>
+                    <input type="file" id="commissioner_photo" name="commissioner_photo" accept="image/jpeg,image/png,image/webp"
+                        class="form-input @error('commissioner_photo') is-invalid @enderror">
+                    @error('commissioner_photo') <small class="form-error">{{ $message }}</small> @enderror
+                    <span class="hint">JPG, PNG or WEBP, up to 5 MB. Displayed as a small photo on the public directory.</span>
+                    @if($item->commissioner_photo)
+                        <div style="display:flex;align-items:center;gap:.75rem;margin-top:.5rem;">
+                            <img src="{{ asset('storage/' . $item->commissioner_photo) }}" alt="Commissioner photo" style="width:56px;height:56px;border-radius:50%;object-fit:cover;">
+                            <label class="form-check"><input type="checkbox" name="remove_commissioner_photo" value="1"><span>Remove current photo</span></label>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </fieldset>
 
         <div class="form-group">
             <label for="address">Address <span class="hint">(English – optional; if added, add it in Sinhala and Tamil too)</span></label>

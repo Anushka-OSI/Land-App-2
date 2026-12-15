@@ -6,9 +6,9 @@ use App\Http\Controllers\Admin\Concerns\RequiresAllLanguages;
 use App\Http\Controllers\Controller;
 use App\Models\RegionalOffice;
 use App\Support\OfficeLocations;
-use App\Support\RegionalCommissioner;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 /** Admin → Regional Offices: district offices shown on Contact Us → Regional Offices. */
 class RegionalOfficeController extends Controller
@@ -32,7 +32,6 @@ class RegionalOfficeController extends Controller
 
         return view('admin.regional-offices.index', [
             'offices' => $offices,
-            'commissionerPhoto' => RegionalCommissioner::photoUrl(),
         ]);
     }
 
@@ -51,7 +50,15 @@ class RegionalOfficeController extends Controller
 
     public function store(Request $request)
     {
-        RegionalOffice::create($this->validated($request));
+        $data = $this->validated($request);
+        $photo = $request->file('commissioner_photo');
+        unset($data['commissioner_photo']);
+        unset($data['remove_commissioner_photo']);
+        $office = RegionalOffice::create($data);
+        if ($photo) {
+            $office->commissioner_photo = $photo->store('regional-commissioners', 'public');
+            $office->save();
+        }
 
         return redirect()->route('admin.regional-offices.index')->with('success', 'Regional office added.');
     }
@@ -63,42 +70,34 @@ class RegionalOfficeController extends Controller
 
     public function update(Request $request, RegionalOffice $regional_office)
     {
-        $regional_office->update($this->validated($request));
+        $data = $this->validated($request);
+        $photo = $request->file('commissioner_photo');
+        unset($data['commissioner_photo']);
+        unset($data['remove_commissioner_photo']);
+        $regional_office->update($data);
+        if ($photo) {
+            if ($regional_office->commissioner_photo) {
+                Storage::disk('public')->delete($regional_office->commissioner_photo);
+            }
+            $regional_office->commissioner_photo = $photo->store('regional-commissioners', 'public');
+            $regional_office->save();
+        } elseif ($request->boolean('remove_commissioner_photo') && $regional_office->commissioner_photo) {
+            Storage::disk('public')->delete($regional_office->commissioner_photo);
+            $regional_office->commissioner_photo = null;
+            $regional_office->save();
+        }
 
         return redirect()->route('admin.regional-offices.index')->with('success', 'Regional office updated.');
     }
 
     public function destroy(RegionalOffice $regional_office)
     {
+        if ($regional_office->commissioner_photo) {
+            Storage::disk('public')->delete($regional_office->commissioner_photo);
+        }
         $regional_office->delete();
 
         return redirect()->route('admin.regional-offices.index')->with('success', 'Regional office deleted.');
-    }
-
-    /** Upload / replace the Regional Commissioner photo shown on the public page. */
-    public function updateCommissionerPhoto(Request $request)
-    {
-        $request->validate([
-            'photo' => 'required|image|mimes:jpg,jpeg,png,webp|max:' . RegionalCommissioner::MAX_PHOTO_KB,
-        ], [
-            'photo.required' => 'Please choose a photo to upload.',
-            'photo.image' => 'The photo must be an image.',
-            'photo.mimes' => 'The photo must be a JPG, PNG or WEBP file.',
-            'photo.max' => 'The photo must be 5 MB or smaller.',
-            'photo.uploaded' => 'The photo failed to upload. It must be 5 MB or smaller.',
-        ]);
-
-        RegionalCommissioner::save($request->file('photo'));
-
-        return redirect()->route('admin.regional-offices.index')->with('success', 'Regional Commissioner photo saved.');
-    }
-
-    /** Remove the Regional Commissioner photo. */
-    public function removeCommissionerPhoto()
-    {
-        RegionalCommissioner::remove();
-
-        return redirect()->route('admin.regional-offices.index')->with('success', 'Regional Commissioner photo removed.');
     }
 
     private function validated(Request $request): array
@@ -113,6 +112,9 @@ class RegionalOfficeController extends Controller
             'address_ta' => 'nullable|string|max:500',
             'phone'      => 'nullable|string|max:50',
             'email'      => 'nullable|email|max:255',
+            'commissioner_name' => 'nullable|string|max:255',
+            'commissioner_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'remove_commissioner_photo' => 'nullable|boolean',
             'sort_order' => 'required|integer|min:0|max:100000',
         ] + OfficeLocations::rules(), OfficeLocations::messages(), [
             'name' => 'office name',
